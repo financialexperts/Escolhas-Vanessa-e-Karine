@@ -157,11 +157,14 @@ button{font:inherit;color:inherit}
 [data-theme="dark"] .brand__logo--light{display:none}
 .brand__sep{width:1px;height:22px;background:var(--line-strong);flex:none}
 
-/* o nome da atividade, ao lado do logo (no lugar das abas: aqui a
-   atividade é uma só, como no 3 Passos) */
-.topbar__title{display:flex;align-items:center;gap:8px;min-width:0;margin-right:auto;font-family:var(--ff-display);font-weight:600;font-size:15px;letter-spacing:-.01em;line-height:1.2;color:var(--ink);white-space:nowrap}
-.topbar__title .ico{flex:none;width:17px;height:17px;color:var(--accent-ink)}
-.topbar__text{overflow:hidden;text-overflow:ellipsis}
+/* as abas das atividades (o exercício e o jogo de ligar), ao lado do logo */
+.tabs{display:flex;gap:2px;min-width:0;margin-right:auto;padding:3px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--surface-2) 80%,transparent)}
+.tabs__link{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;padding:6px 12px;border-radius:9px;font-family:var(--ff-display);font-weight:600;font-size:14px;letter-spacing:-.01em;line-height:1.2;color:var(--muted);text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,box-shadow .15s}
+.tabs__link .ico{width:16px;height:16px}
+.tabs__text{overflow:hidden;text-overflow:ellipsis}
+@media (hover:hover){.tabs__link:not([aria-current]):hover{color:var(--ink);background:color-mix(in srgb,var(--surface) 60%,transparent)}}
+.tabs__link[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm),inset 0 0 0 1px var(--line)}
+.tabs__link[aria-current="page"] .ico{color:var(--accent-ink)}
 
 /* quem entrou e o botão de sair */
 .userbox{display:flex;align-items:center;gap:10px;flex:none;min-width:0;margin-right:2px}
@@ -760,7 +763,15 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding:22px 0 40px;font
 /* Celular: as duas e o balão menores; a linha do tempo põe o nome em cima
    da barra */
 @media (max-width:720px){
+  /* a barra do topo em duas linhas: o logo e o tema em cima (10 + 36px) e
+     as abas embaixo, meio a meio (10 + 40 + 8px) */
+  :root{--header-h:104px}
   .wrap{padding:0 16px}
+  .topbar__in{flex-wrap:wrap;gap:10px 8px;min-height:0;padding-top:10px;padding-bottom:8px}
+  .brand{margin-right:auto}
+  .brand__sep{display:none}
+  .tabs{order:3;flex:1 0 100%;height:40px;margin-right:0}
+  .tabs__link{flex:1 1 0;padding:0 8px;font-size:13.5px}
   .auth{padding:28px 0 32px}
   .auth__intro h1{max-width:none}
   .card__body{padding:18px 18px 20px}
@@ -810,10 +821,6 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding:22px 0 40px;font
 }
 
 @media (max-width:560px){
-  /* na barra do topo, o logo, o sair e o tema (o nome da atividade já é o
-     título da página) */
-  .brand{margin-right:auto}
-  .brand__sep,.topbar__title{display:none}
   /* meia tela pra cada medidor: o rótulo fica com uma palavra só */
   .meter{padding:10px}
   .meter__label{gap:5px;font-size:10px;letter-spacing:.07em}
@@ -864,7 +871,14 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding:22px 0 40px;font
   .bubble::after{left:var(--tail);right:auto;top:-7px;bottom:auto;margin-left:-6px;transform:rotate(-135deg)}
   .intro__text{padding-top:16px}
 }
+/* celular estreito: as abas sem o ícone, pra cada nome caber inteiro na
+   metade dele */
+@media (max-width:440px){
+  .tabs__link [data-icon]{display:none}
+  .tabs__link{font-size:13px}
+}
 @media (max-width:380px){
+  .tabs__link{flex:1 1 auto;padding:0 6px;font-size:12.5px}
   .card__body{padding:16px}
   .meter__label{font-size:9.5px;letter-spacing:.05em}
   .meter__nums{font-size:11.5px;white-space:normal}

@@ -22,7 +22,13 @@
       <img class="brand__logo brand__logo--dark" src="frontend/img/financial-experts-branco.png" alt="Financial Experts">
     </a>
     <span class="brand__sep" aria-hidden="true"></span>
-    <p class="topbar__title"><span data-icon="balanca"></span><span class="topbar__text">Vanessa e Karine</span></p>
+
+    <!-- as abas do sistema: a mesma lista em todas as páginas, com a da
+         página aberta marcada no aria-current -->
+    <nav class="tabs" aria-label="Atividades">
+      <a class="tabs__link fx" href="index.html" aria-current="page"><span data-icon="balanca"></span><span class="tabs__text">Vanessa e Karine</span></a>
+      <a class="tabs__link fx" href="ligue-os-pontos.html"><span data-icon="ligar"></span><span class="tabs__text">Ligue os pontos</span></a>
+    </nav>
 
     <!-- quem entrou e o botão de sair (session.js) -->
     <div class="userbox" id="userbox" hidden>
