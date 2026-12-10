@@ -17,8 +17,22 @@
     canvas = document.getElementById("fx-canvas");
     if (!canvas) return;
     ctx = canvas.getContext("2d");
+    // onde o navegador sabe, o canvas vira um popover: fica na camada de
+    // cima, a mesma da janela da etapa concluída (<dialog>), e assim as
+    // faíscas das estrelas aparecem por cima dela
+    if (typeof canvas.showPopover === "function") canvas.setAttribute("popover", "manual");
     resize();
     global.addEventListener("resize", resize);
+  }
+
+  // passa o canvas pra frente de tudo o que abriu na camada de cima depois
+  // dele (o último a abrir fica por cima)
+  function raise() {
+    if (!canvas || !canvas.hasAttribute("popover")) return;
+    try {
+      if (canvas.matches(":popover-open")) canvas.hidePopover();
+      canvas.showPopover();
+    } catch (e) { /* sem popover: fica o z-index do CSS */ }
   }
 
   function resize() {
@@ -80,6 +94,7 @@
   }
 
   function start() {
+    raise();
     if (running) return;
     running = true;
     global.requestAnimationFrame(loop);

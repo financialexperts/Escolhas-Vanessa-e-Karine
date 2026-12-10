@@ -375,3 +375,34 @@ window.Session.ready(function (user) {
     });
   }
 });
+
+// Os créditos das fotos, no rodapé (backend/js/ligue-creditos.js), na
+// ordem das etapas. Aparecem mesmo antes de entrar.
+(function () {
+  "use strict";
+  var list = document.getElementById("credits-list");
+  var credits = window.LigueCreditos;
+  var Catalog = window.LigueEtapas;
+  if (!list || !credits || !Catalog) return;
+  var esc = window.Format.esc;
+
+  function link(url, text) {
+    return /^https?:\/\//.test(url || "")
+      ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + text + "</a>"
+      : text;
+  }
+
+  var rows = [];
+  Catalog.list.forEach(function (st) {
+    st.items.forEach(function (it) {
+      var c = credits[st.key + "-" + it.key];
+      if (!c) return;
+      var titulo = c.titulo ? "“" + esc(c.titulo) + "”" : "Foto";
+      rows.push("<li><strong>" + esc(it.name) + ":</strong> " + link(c.fonte, titulo) +
+        (c.autor ? ", de " + link(c.autorUrl, esc(c.autor)) : "") +
+        " (" + link(c.licencaUrl, esc(c.licenca)) + ")</li>");
+    });
+  });
+  list.innerHTML = rows.join("");
+  if (!rows.length) document.getElementById("credits").hidden = true;
+})();

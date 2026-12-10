@@ -4,8 +4,9 @@
   // O login, como o roteamento por sessão do Fluxo de Caixa (e com as
   // mesmas contas). Enquanto ninguém entrou, a página mostra a tela de login
   // (auth.js) no lugar da atividade. Quando alguém entra, a atividade aparece
-  // e o app.js começa, pelo ready(), já sabendo quem é (o que fica guardado
-  // no navegador é separado por conta).
+  // e o script da página (app.js no exercício, ligue-app.js no jogo de
+  // ligar) começa, pelo ready(), já sabendo quem é (o que fica guardado no
+  // navegador é separado por conta).
   //
   // As telas: #view-loading (esperando o Supabase dizer se tem sessão),
   // #view-setup (o login não tem como funcionar: aviso), #view-auth (entrar
@@ -24,7 +25,7 @@
   }
 
   /* ============ quem está esperando o login ============ */
-  // O app.js pede pra começar pelo ready(fn): fn roda uma vez só, com o
+  // O script da página pede pra começar pelo ready(fn): fn roda uma vez só, com o
   // usuário, quando alguém entra (ou na hora, se já entrou).
   var waiting = [];
   var user = null;

@@ -26,12 +26,18 @@
       "</div>";
   }
 
-  function markup() {
+  // O título e o texto da abertura mudam de página pra página: cada uma
+  // pode trazer os seus no #view-auth (data-auth-title e data-auth-text).
+  // Sem eles, fica o do exercício.
+  function markup(container) {
+    var esc = global.Format.esc;
+    var title = container.getAttribute("data-auth-title") || "Entre para fazer a atividade.";
+    var text = container.getAttribute("data-auth-text") ||
+      "Com a sua conta, você faz os cálculos das escolhas da Vanessa e da Karine, e o seu progresso fica guardado.";
     return '<div class="auth__intro">' +
         '<p class="card__kicker intro__tag">Educação financeira</p>' +
-        "<h1>Entre para fazer a atividade.</h1>" +
-        "<p>Com a sua conta, você faz os cálculos das escolhas da Vanessa e da Karine, " +
-          "e o seu progresso fica guardado.</p>" +
+        "<h1>" + esc(title) + "</h1>" +
+        "<p>" + esc(text) + "</p>" +
       "</div>" +
 
       '<div class="card auth__card">' +
@@ -144,7 +150,7 @@
   }
 
   function mount(container) {
-    container.innerHTML = markup();
+    container.innerHTML = markup(container);
 
     document.getElementById("tab-login").addEventListener("click", function () { clearMsgs(); showPane("login"); });
     document.getElementById("tab-signup").addEventListener("click", function () { clearMsgs(); showPane("signup"); });

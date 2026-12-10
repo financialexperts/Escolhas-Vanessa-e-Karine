@@ -2,7 +2,7 @@
   "use strict";
 
   // O tema claro/escuro, o brilho do vidro que segue o ponteiro e os ícones
-  // animados. Vem antes do app.js.
+  // animados. Vem antes do script da página (app.js ou ligue-app.js).
 
   function el(id) { return document.getElementById(id); }
 
