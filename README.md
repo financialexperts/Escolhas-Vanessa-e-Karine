@@ -82,10 +82,13 @@ O sistema não guarda as respostas prontas: ele faz as contas a partir dos dados
 A página abre numa tela de **Entrar / Criar conta**, a mesma do Fluxo de Caixa e com o mesmo banco: o projeto Supabase `xorqsuqjmvkyzgagdxfz`, em [`frontend/js/config.js`](frontend/js/config.js). Quem já tem conta no Fluxo de Caixa entra com o mesmo e-mail e a mesma senha, e quem cria a conta aqui também pode usar ela lá. A atividade só aparece depois que o aluno entra. No alto, ficam o nome dele e o botão **Sair**.
 
 - **Criar conta** pede o nome completo, o e-mail e uma senha de pelo menos 6 caracteres. O nome vai pros dados do login e pra tabela `profiles` (a mesma do Fluxo de Caixa). Se o projeto pedir a confirmação do e-mail, a tela avisa que o link foi enviado.
+- **Continuar com o Google**, no alto de Entrar e de Criar conta, entra com a conta do Google, sem senha. Quem ainda não tem conta ganha uma na hora, com o nome do Google (que também vai pra `profiles`), e quem já tem conta com o mesmo e-mail entra nela mesma.
 - **Esqueceu a senha?** manda um link pro e-mail. O link volta pra página em que o aluno estava, que pede a senha nova.
 - **Sair** volta pra tela de entrar. A página recarrega, pra nada do aluno anterior ficar na tela.
 
 Pra os links do e-mail (trocar a senha, confirmar a conta) voltarem pra este sistema, e não pro Fluxo de Caixa, o endereço dele tem que estar em **Authentication → URL Configuration → Redirect URLs**, no painel do Supabase. No GitHub Pages, é algo como `https://financialexperts.github.io/Escolhas-Vanessa-e-Karine/**`.
+
+O **Continuar com o Google** volta pelo mesmo endereço, então também depende dessa lista. E o Google precisa estar ligado em **Authentication → Sign In / Providers → Google**, com o Client ID e o Client Secret de um cliente OAuth do Google Cloud (que tem que ter `https://xorqsuqjmvkyzgagdxfz.supabase.co/auth/v1/callback` em *URIs de redirecionamento autorizados*). Enquanto ele estiver desligado, o botão só avisa que o login com o Google ainda não está disponível.
 
 O banco guarda só as contas. O andamento do exercício (os cálculos feitos) fica guardado no navegador, separado por conta (veja [O que fica guardado no navegador](#o-que-fica-guardado-no-navegador)). O nome do topo é o "Nome completo" do Criar conta.
 
@@ -103,6 +106,7 @@ frontend/
   js/config.js                  o projeto Supabase do login (o mesmo do Fluxo de Caixa)
   js/supabaseClient.js          liga o cliente do Supabase
   js/auth.js                    a tela de entrar / criar conta / esqueci a senha
+  js/google-auth.js             o botão "Continuar com o Google" (a mesma cópia em todos os sistemas)
   js/session.js                 o login: qual tela aparece, quem entrou, o botão de sair;
                                 a atividade só começa depois dele
   js/ui.js                      tema claro/escuro, o brilho do vidro e as animações dos

@@ -1,13 +1,17 @@
 // O "Ligue os pontos" só começa quando alguém entra (session.js): cada conta
-// tem a sua partida guardada no navegador.
+// tem a sua partida guardada no navegador, e o melhor resultado de cada
+// etapa vai pro ranking da turma (ligue-ranking.js).
 window.Session.ready(function (user) {
   "use strict";
 
   var Catalog = window.LigueEtapas;
+  var P = Catalog.PONTOS;
   var Game = window.Ligue;
   var Fx = window.LigueFx;
+  var Ranking = window.LigueRanking;
   var Icons = window.Icons;
   var esc = window.Format.esc;
+  var fmt = window.Format.int;
 
   Game.open(user.id);
 
@@ -15,7 +19,8 @@ window.Session.ready(function (user) {
 
   var current = Game.current();
   var totalItems = Catalog.list.reduce(function (t, st) { return t + st.items.length; }, 0);
-  var maxStars = Catalog.list.length * Catalog.maxStars;
+  // com uma etapa só, o jogo não fala em etapas
+  var single = Catalog.list.length === 1;
 
   function restartAnim(node, cls) {
     if (!node) return;
@@ -30,9 +35,7 @@ window.Session.ready(function (user) {
   }
 
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
-
-  // com uma etapa só (a de ativo ou passivo), o jogo não fala em etapas
-  var single = Catalog.list.length === 1;
+  function ptsText(n) { return fmt(n) + (Math.abs(n) === 1 ? " ponto" : " pontos"); }
 
   // "ativo ou passivo", "a, b ou c"
   function orList(names) {
@@ -40,39 +43,65 @@ window.Session.ready(function (user) {
     return names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " ou " + names[names.length - 1];
   }
 
-  /* ============ a abertura ============ */
-  if (single) {
-    var only = Catalog.list[0];
-    el("l-lead").textContent = "Ligue cada um dos " + only.items.length + " itens ao conceito certo: " +
-      orList(only.concepts.map(function (c) { return c.name; })) +
-      "? Acerte todos de primeira para ganhar as " + Catalog.maxStars + " estrelas.";
-    el("fact-stages-label").textContent = "Conceitos";
-    el("fact-stages").textContent = only.concepts.length;
-  } else {
-    el("l-lead").textContent = "Ligue cada item ao conceito certo. São " + Catalog.list.length +
-      " etapas, com " + totalItems + " ligações no total. Acerte de primeira para ganhar as " +
-      Catalog.maxStars + " estrelas de cada etapa.";
-    el("fact-stages-label").textContent = "Etapas";
-    el("fact-stages").textContent = Catalog.list.length;
+  // Um número que conta do valor que está na tela até o novo (quem pede
+  // menos movimento já vê o número pronto).
+  var counting = {};
+  function countTo(node, to, ms) {
+    if (!node) return;
+    var id = node.id;
+    cancelAnimationFrame(counting[id]);
+    var from = parseInt(String(node.getAttribute("data-value") || "0"), 10) || 0;
+    node.setAttribute("data-value", to);
+    if (Fx.reduce || from === to) { node.textContent = fmt(to); return; }
+    var t0 = null;
+    var dur = ms || 450;
+    function step(now) {
+      if (t0 === null) t0 = now;
+      var p = Math.min((now - t0) / dur, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      node.textContent = fmt(Math.round(from + (to - from) * e));
+      if (p < 1) counting[id] = requestAnimationFrame(step);
+    }
+    counting[id] = requestAnimationFrame(step);
   }
-  el("fact-links").textContent = totalItems;
-  el("fact-stars").textContent = "até " + maxStars;
+
+  /* ============ a abertura ============ */
+  (function () {
+    var regra = "Cada acerto vale " + P.acerto + " pontos, e acertos seguidos valem mais.";
+    if (single) {
+      var only = Catalog.list[0];
+      el("l-lead").textContent = "Ligue cada um dos " + only.items.length + " itens ao conceito certo: " +
+        orList(only.concepts.map(function (c) { return c.name; })) + "? " + regra +
+        " Quem faz mais pontos sobe no ranking da turma.";
+      el("fact-stages-label").textContent = "Conceitos";
+      el("fact-stages").textContent = only.concepts.length;
+    } else {
+      el("l-lead").textContent = "Ligue cada item ao conceito certo. São " + Catalog.list.length +
+        " etapas sobre as escolhas da Vanessa e da Karine, com " + totalItems + " ligações no total. " + regra +
+        " Quem faz mais pontos sobe no ranking da turma.";
+      el("fact-stages-label").textContent = "Etapas";
+      el("fact-stages").textContent = Catalog.list.length;
+    }
+    el("fact-links").textContent = totalItems;
+    el("fact-points").textContent = "+" + fmt(P.acerto);
+    el("how-points").innerHTML = "Cada acerto vale <strong>" + P.acerto + " pontos</strong>, e acertos seguidos valem mais. " +
+      "Cada erro tira " + P.erro + ". Terminar rápido dá bônus.";
+  })();
 
   function renderIntro() {
     var t = Game.totals();
     var started = Game.started();
-    var s = Game.get(current);
     el("btn-play-text").textContent = !started ? "Começar a jogar"
-      : single && s.finished ? "Jogar de novo" : "Continuar o jogo";
+      : single && Game.get(current).finished ? "Jogar de novo" : "Continuar o jogo";
     var p = el("intro-progress");
     p.hidden = !started;
     if (!started) return;
-    p.innerHTML = Icons.svg("estrela") + (single
-      ? (s.best
-          ? "<span>Seu recorde: <strong>" + s.best + " de " + Catalog.maxStars + "</strong> estrelas.</span>"
-          : "<span>Você já começou: continue de onde parou.</span>")
-      : "<span>Você já tem <strong>" + t.stars + " de " + t.maxStars +
-        "</strong> estrelas e terminou <strong>" + t.finished + " de " + t.stages + "</strong> etapas.</span>");
+    p.innerHTML = Icons.svg("trofeu") + (!t.finished
+      ? "<span>Você já começou: continue de onde parou.</span>"
+      : single
+        ? "<span>Seu recorde: <strong>" + ptsText(t.points) + "</strong>.</span>"
+        : "<span>Você tem <strong>" + ptsText(t.points) + "</strong> e terminou <strong>" + t.finished +
+          " de " + t.stages + "</strong> etapas.</span>");
   }
 
   el("btn-play").addEventListener("click", function () {
@@ -81,42 +110,34 @@ window.Session.ready(function (user) {
       Game.restart(current);
       openStage(current);
       renderIntro();
-    } else {
-      var next = Game.get(current).finished ? Game.nextOpen(current) : current;
-      if (next && next !== current) openStage(next);
+    } else if (Game.get(current).finished) {
+      var next = Game.nextOpen(current) || Game.next(current);
+      if (next) openStage(next);
     }
-    scrollToStage();
+    scrollToEl(el("sec-game"));
   });
 
-  function scrollToStage() {
+  function scrollToEl(node) {
     var bar = document.querySelector(".topbar");
-    var top = el("sec-game").getBoundingClientRect().top + window.pageYOffset - (bar ? bar.offsetHeight : 0) - 12;
+    var top = node.getBoundingClientRect().top + window.pageYOffset - (bar ? bar.offsetHeight : 0) - 12;
     window.scrollTo({ top: top, behavior: Fx.reduce ? "auto" : "smooth" });
   }
 
   /* ============ as etapas do alto ============ */
-  function starsHTML(n, cls) {
-    var out = "";
-    for (var i = 0; i < Catalog.maxStars; i++) {
-      out += '<span class="' + cls + (i < n ? " is-on" : "") + '">' + Icons.svg("estrela") + "</span>";
-    }
-    return out;
-  }
-
   function renderChips() {
     el("stages-nav").hidden = single;
     if (single) return;
     el("stages").innerHTML = Catalog.list.map(function (st, i) {
       var s = Game.get(st.key);
       var on = st.key === current;
-      var label = "Etapa " + (i + 1) + ": " + st.short +
-        (s.finished ? ", concluída com " + s.best + (s.best === 1 ? " estrela" : " estrelas") : "");
+      var b = s.best;
+      var label = "Etapa " + (i + 1) + ": " + st.short + (b ? ", recorde de " + ptsText(b.points) : "");
       return '<li class="lchip-cell">' +
-        '<button class="lchip fx' + (on ? " is-active" : "") + (s.finished ? " is-done" : "") + '" type="button" data-stage="' + st.key + '"' +
+        '<button class="lchip fx' + (on ? " is-active" : "") + (b ? " is-done" : "") + '" type="button" data-stage="' + st.key + '"' +
           (on ? ' aria-current="step"' : "") + ' aria-label="' + esc(label) + '">' +
           '<span class="lchip__num">' + (i + 1) + "</span>" +
           '<span class="lchip__body"><span class="lchip__name">' + esc(st.short) + "</span>" +
-            '<span class="lchip__stars" aria-hidden="true">' + starsHTML(s.best || 0, "lchip__star") + "</span></span>" +
+            '<span class="lchip__pts" aria-hidden="true">' + (b ? fmt(b.points) + " pts" : "Ainda não jogou") + "</span></span>" +
         "</button></li>";
     }).join("");
     // a etapa aberta aparece na faixa (no celular ela rola de lado)
@@ -161,11 +182,14 @@ window.Session.ready(function (user) {
     el("stage-title").textContent = st.title;
     el("stage-lead").textContent = st.lead;
     board.render(st, s.order, s.done);
+    Game.touch(key);
     hideCoach();
-    renderHud(false);
+    el("hud-points").setAttribute("data-value", s.points);
+    el("hud-points").textContent = fmt(s.points);
+    renderHud();
     renderChips();
     restartAnim(el("stage"), "is-in");
-    preload(Game.nextOpen(key));
+    preload(Game.next(key) || Game.nextOpen(key));
   }
 
   // as fotos da próxima etapa já vão sendo baixadas
@@ -177,33 +201,51 @@ window.Session.ready(function (user) {
     }, 1500);
   }
 
+  // o tempo em que a aba ficou escondida não conta
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) Game.touch(current);
+  });
+
   /* ============ o placar da etapa ============ */
-  function renderHud(animated, lostStar) {
+  function renderHud() {
     var st = Catalog.byKey(current);
     var s = Game.get(current);
     var doneN = Object.keys(s.done).length;
-    var stars = Catalog.starsFor(s.errors);
     el("hud-done").textContent = doneN;
     el("hud-total").textContent = st.items.length;
     el("hud-errors").textContent = s.errors;
     el("hud-bar").style.width = (doneN / st.items.length * 100) + "%";
-    var box = el("hud-stars");
-    box.setAttribute("aria-label", stars + (stars === 1 ? " estrela" : " estrelas") + " nesta partida");
-    var spans = box.querySelectorAll(".lhud__star");
-    Array.prototype.forEach.call(spans, function (sp, i) {
-      var on = i < stars;
-      if (!on && animated && lostStar && i === stars) {
-        sp.classList.remove("is-on");
-        restartAnim(sp, "is-breaking");
-      } else {
-        sp.classList.toggle("is-on", on);
-        if (on) sp.classList.remove("is-breaking");
-      }
-    });
-    el("stage").classList.toggle("is-finished", s.finished && doneN === st.items.length);
-    el("stage-tip").textContent = s.finished && doneN === st.items.length
-      ? "Etapa concluída! Toque num item para ver de novo o porquê da ligação."
+    countTo(el("hud-points"), s.points);
+    var combo = el("hud-combo");
+    var showCombo = s.combo >= 2 && !s.finished;
+    if (showCombo) {
+      combo.textContent = "Sequência ×" + s.combo;
+      if (combo.hidden) { combo.hidden = false; restartAnim(combo, "is-in"); }
+      else restartAnim(combo, "is-bump");
+    } else {
+      combo.hidden = true;
+    }
+    el("stage").classList.toggle("is-finished", s.finished);
+    el("stage-tip").textContent = s.finished
+      ? "Etapa concluída! Toque num item para ver de novo o porquê da ligação, ou recomece para tentar mais pontos."
       : "Arraste a linha do item até o conceito, ou toque no item e depois no conceito.";
+  }
+
+  // os pontos que sobem do conceito: "+140" (com a sequência embaixo) ou "−40"
+  function popAt(conceptKey, gained, bonus, combo) {
+    if (!gained) return;
+    var card = document.querySelector('.lconcept[data-concept="' + conceptKey + '"]');
+    if (!card) return;
+    var r = card.getBoundingClientRect();
+    var pop = document.createElement("span");
+    pop.className = "lpop " + (gained > 0 ? "lpop--ok" : "lpop--erro");
+    pop.setAttribute("aria-hidden", "true");
+    pop.innerHTML = (gained > 0 ? "+" : "−") + fmt(Math.abs(gained)) +
+      (bonus > 0 ? '<small class="lpop__combo">sequência ×' + combo + "</small>" : "");
+    pop.style.left = (r.left + r.width / 2) + "px";
+    pop.style.top = (r.top + Math.min(r.height / 2, 40)) + "px";
+    document.body.appendChild(pop);
+    setTimeout(function () { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 1300);
   }
 
   /* ============ o recado do pé da tela ============ */
@@ -243,13 +285,16 @@ window.Session.ready(function (user) {
   function onLocked(itemKey, conceptKey, res) {
     var st = Catalog.byKey(current);
     var c = conceptOf(st, conceptKey);
-    renderHud(true);
+    renderHud();
     restartAnim(el("hud-done").parentNode, "is-bump");
-    coach("ok", pick(["Isso!", "Boa!", "Mandou bem!", "Certinho!", "Exato!"]), pairHTML(res.item, c) + esc(res.item.why));
-    if (res.finished) finishStage();
+    restartAnim(el("hud-points").parentNode, "is-up");
+    popAt(conceptKey, res.gained, res.bonus, res.combo);
+    var title = res.combo >= 3 ? res.combo + " acertos seguidos!" : pick(["Isso!", "Boa!", "Mandou bem!", "Certinho!", "Exato!"]);
+    coach("ok", title, pairHTML(res.item, c) + esc(res.item.why));
+    if (res.finished) finishStage(res);
   }
 
-  // "Carro para trabalhar com aplicativo → [Ativo]", com a cor do conceito
+  // "Imóvel para alugar → [Ativo]", com a cor do conceito
   function pairHTML(item, c) {
     return '<span class="lcoach__pair"><strong>' + esc(item.name) + "</strong>" +
       '<span class="lcoach__arrow" aria-hidden="true">→</span>' +
@@ -257,10 +302,14 @@ window.Session.ready(function (user) {
   }
 
   function onMissed(itemKey, conceptKey, res) {
-    renderHud(true, res.lostStar);
+    renderHud();
     restartAnim(el("hud-errors").parentNode, "is-shake");
+    if (res.gained < 0) restartAnim(el("hud-points").parentNode, "is-down");
+    popAt(conceptKey, res.gained, 0, 0);
     coach("erro", pick(["Ops!", "Quase!", "Não é bem isso."]),
-      esc(res.item.hint) + (res.lostStar ? ' <span class="lcoach__lost">Lá se foi uma estrela.</span>' : ""), 7000);
+      esc(res.item.hint) + (res.gained < 0
+        ? ' <span class="lcoach__lost">−' + fmt(-res.gained) + " pontos, e a sequência recomeça.</span>"
+        : ""), 7000);
   }
 
   function onReview(itemKey, conceptKey) {
@@ -276,38 +325,109 @@ window.Session.ready(function (user) {
     coach("info", "Primeiro, um item", "Toque num item da coluna da esquerda e depois no conceito. Ou arraste a linha do item até o conceito.", 4500);
   }
 
+  /* ============ o ranking ============ */
+  var rankMe = null;      // { pos, total } da última leitura do ranking
+  var rankFresh = false;  // a leitura já tem o resultado da etapa que acabou
+
+  function rankResult() {
+    var t = Game.totals();
+    return {
+      scores: { pontos: t.points, acertos: t.firstTry, sequencia: t.streak, etapas: t.finished },
+      picks: Game.bests()
+    };
+  }
+
+  function rankName() {
+    return (window.Session.fullName && window.Session.fullName()) || String(user.email || "").split("@")[0];
+  }
+
+  function onRank(me) {
+    rankMe = me;
+    rankFresh = true;
+    renderDoneRank();
+  }
+
+  // Primeiro traz o melhor de cada etapa que ficou no banco (o aluno pode
+  // ter jogado em outro aparelho); depois mostra o ranking.
+  Ranking.mine(user.id).then(function (picks) {
+    if (Game.mergeBests(picks)) { renderChips(); renderIntro(); }
+    Ranking.show(el("ranking"), { userId: user.id, name: rankName, result: rankResult, onRank: onRank },
+      Game.totals().finished > 0);
+  });
+
   /* ============ o fim da etapa ============ */
-  function finishStage() {
+  function finishStage(res) {
     renderChips();
     renderIntro();
+    rankFresh = false;
+    Ranking.update();
     setTimeout(function () {
       board.celebrate();
       Fx.confetti();
       Fx.play("fim");
       Fx.buzz([20, 40, 20, 40, 60]);
     }, 520);
-    setTimeout(showDone, Fx.reduce ? 600 : 1700);
+    setTimeout(function () { showDone(res); }, Fx.reduce ? 600 : 1700);
   }
 
   var dlg = el("done");
 
-  function showDone() {
+  function tallyRow(label, detail, value, cls) {
+    return '<li class="ldone__trow' + (cls ? " " + cls : "") + '">' +
+      '<span class="ldone__tlabel">' + label + (detail ? ' <span class="ldone__tdetail">' + detail + "</span>" : "") + "</span>" +
+      '<span class="ldone__tval">' + value + "</span></li>";
+  }
+
+  function renderDoneRank() {
+    var p = el("done-rank");
+    if (!dlg.open) return;
+    if (!rankFresh) {
+      p.hidden = false;
+      p.innerHTML = Icons.svg("trofeu") + "<span>Salvando os seus pontos no ranking…</span>";
+      return;
+    }
+    if (!rankMe) { p.hidden = true; return; }
+    p.hidden = false;
+    p.innerHTML = Icons.svg("trofeu") + "<span>" + (rankMe.total < 2
+      ? "Você está no ranking da turma. Quando mais gente jogar, dá para ver a sua posição."
+      : "Você está em <strong>" + rankMe.pos + "º lugar</strong> no ranking da turma, entre " + rankMe.total + " jogadores.") +
+      "</span>";
+  }
+
+  function showDone(res) {
     var st = Catalog.byKey(current);
     var s = Game.get(current);
     var idx = Catalog.list.indexOf(st);
-    var stars = Catalog.starsFor(s.errors);
+    var r = res.result;
     var t = Game.totals();
     var all = t.finished === t.stages;
-    var next = Game.nextOpen(current);
+    var next = Game.nextOpen(current) || Game.next(current);
+    var hits = st.items.length;
 
+    el("done-medal").innerHTML = Icons.tile("trofeu", "amber", "itile--lg");
     el("done-kicker").textContent = single ? "Atividade concluída"
       : "Etapa " + (idx + 1) + " de " + Catalog.list.length + " concluída";
-    el("done-title").textContent = stars === 3 ? "Perfeito!" : stars === 2 ? "Mandou bem!" : "Etapa concluída!";
+    el("done-title").textContent = s.errors === 0 ? "Perfeito!" : s.errors <= 2 ? "Mandou bem!" : "Etapa concluída!";
     el("done-sub").textContent = s.errors === 0
       ? "Você ligou tudo de primeira, sem nenhum erro."
       : "Você terminou com " + s.errors + (s.errors === 1 ? " erro" : " erros") +
-        (stars < 3 ? ". Sem erros, são 3 estrelas: dá para tentar de novo!" : ".");
-    el("done-stars").innerHTML = starsHTML(0, "ldone__star");
+        ". Sem errar, a sequência vai mais longe e os pontos sobem!";
+
+    var rec = el("done-record");
+    rec.hidden = res.prev == null;
+    rec.className = "ldone__record" + (res.record ? " is-new" : "");
+    if (res.prev != null) {
+      rec.textContent = res.record
+        ? "Novo recorde! O anterior era " + ptsText(res.prev) + "."
+        : "O seu recorde nesta etapa continua " + ptsText(res.prev) + ".";
+    }
+
+    el("done-tally").innerHTML =
+      tallyRow("Acertos", hits + " × " + P.acerto, "+" + fmt(s.tally.hits)) +
+      tallyRow("Sequência", "a maior foi de " + r.streak, "+" + fmt(s.tally.combo)) +
+      tallyRow("Tempo", r.secs + " s", "+" + fmt(s.tally.time)) +
+      (s.errors ? tallyRow("Erros", String(s.errors), "−" + fmt(s.tally.penalty), "is-minus") : "") +
+      tallyRow("Total", "", fmt(r.points), "is-total");
 
     // o troféu de todas as etapas (com uma só, não faz sentido)
     var total = el("done-total");
@@ -315,7 +435,7 @@ window.Session.ready(function (user) {
     if (!single && all) {
       total.innerHTML = Icons.tile("trofeu", "amber", "itile--lg") +
         "<div><p class=\"ldone__total-title\">Você terminou todas as etapas!</p>" +
-        "<p>No total, você tem <strong>" + t.stars + " de " + t.maxStars + "</strong> estrelas.</p></div>";
+        "<p>Somando o melhor de cada uma, você tem <strong>" + ptsText(t.points) + "</strong> no ranking.</p></div>";
     }
 
     el("done-list").innerHTML = st.items.map(function (it) {
@@ -327,26 +447,29 @@ window.Session.ready(function (user) {
           '<p class="ldone__why">' + esc(it.why) + "</p></div></li>";
     }).join("");
 
-    el("done-next-text").textContent = next ? "Próxima etapa" : "Fechar";
+    el("done-next-text").textContent = next ? "Próxima etapa" : "Ver o ranking";
     el("done-next").setAttribute("data-next", next || "");
+
+    var num = el("done-points");
+    num.setAttribute("data-value", 0);
+    num.textContent = "0";
 
     if (typeof dlg.showModal === "function") dlg.showModal();
     else dlg.setAttribute("open", "");
     dlg.querySelector(".ldone__scroll").scrollTop = 0;
     restartAnim(dlg, "is-in");
+    renderDoneRank();
 
-    // as estrelas acendem uma por uma
-    var spans = dlg.querySelectorAll(".ldone__star");
-    for (var i = 0; i < stars; i++) {
-      (function (i) {
-        setTimeout(function () {
-          spans[i].classList.add("is-on");
-          Fx.play("estrela");
-          var r = spans[i].getBoundingClientRect();
-          Fx.burst(r.left + r.width / 2, r.top + r.height / 2, "amber");
-        }, (Fx.reduce ? 0 : 380) + i * (Fx.reduce ? 0 : 320));
-      })(i);
-    }
+    // os pontos contam de 0 até o total, e o troféu brilha no fim
+    setTimeout(function () {
+      countTo(num, r.points, 1100);
+      setTimeout(function () {
+        Fx.play("estrela");
+        var m = el("done-medal").getBoundingClientRect();
+        Fx.burst(m.left + m.width / 2, m.top + m.height / 2, "amber");
+        restartAnim(el("done-medal"), "is-pop");
+      }, Fx.reduce ? 0 : 1100);
+    }, Fx.reduce ? 0 : 350);
   }
 
   function closeDone() {
@@ -359,7 +482,7 @@ window.Session.ready(function (user) {
     Game.restart(current);
     openStage(current);
     renderIntro();
-    scrollToStage();
+    scrollToEl(el("sec-game"));
   });
 
   el("done-next").addEventListener("click", function () {
@@ -367,7 +490,9 @@ window.Session.ready(function (user) {
     closeDone();
     if (next) {
       openStage(next);
-      scrollToStage();
+      scrollToEl(el("sec-game"));
+    } else {
+      scrollToEl(el("ranking"));
     }
   });
 
