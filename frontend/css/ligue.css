@@ -368,20 +368,8 @@
 .granking__sub:empty{display:none}
 .granking__msg{margin-top:12px;padding:12px 14px;border:1px dashed var(--amber);border-radius:12px;font-size:14px;line-height:1.5;color:var(--ink-soft)}
 
-/* as abas: a escolhida fica na cor da categoria, como um botão apertado */
-.granking__tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
-.granking__tab{display:flex;align-items:center;gap:9px;min-width:0;padding:9px 10px 9px 9px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface-2);font-family:var(--ff-display);font-weight:700;font-size:14.5px;letter-spacing:-.01em;line-height:1.2;color:var(--ink-soft);text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s,color .15s,box-shadow .2s,transform .35s var(--spring)}
-.granking__tab .itile{--ts:var(--surface)}
-.granking__tabname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.granking__short{display:none}
-.granking__tabpos{flex:none;padding:2px 7px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-family:var(--ff-mono);font-size:11.5px;font-weight:600;color:var(--ink-soft)}
-@media (hover:hover){.granking__tab:not([aria-selected="true"]):hover{border-color:var(--line-strong);color:var(--ink);transform:translateY(-2px)}}
-.granking__tab[aria-selected="true"]{border-color:var(--k);background:var(--ks);color:var(--ink);box-shadow:0 3px 0 color-mix(in srgb,var(--k) 40%,transparent)}
-.granking__tab[aria-selected="true"] .granking__tabpos{background:var(--k);box-shadow:none;color:var(--surface)}
-.granking__tabvoce{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* a categoria escolhida; no computador, o pódio à esquerda e a lista à direita */
-.granking__panel{margin-top:10px;padding:18px;border:1px solid color-mix(in srgb,var(--k) 35%,var(--line));border-radius:var(--radius);background:color-mix(in srgb,var(--k) 5%,var(--surface))}
+/* o quadro do ranking; no computador, o pódio à esquerda e a lista à direita */
+.granking__panel{margin-top:14px;padding:18px;border:1px solid color-mix(in srgb,var(--k) 35%,var(--line));border-radius:var(--radius);background:color-mix(in srgb,var(--k) 5%,var(--surface))}
 .granking__panel:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .granking__panel.is-anim{animation:panelIn .35s cubic-bezier(.16,1,.3,1)}
 .granking__you{font-size:14.5px;color:var(--ink-soft)}
@@ -429,7 +417,7 @@
 .rrank__gap{padding:0 14px;line-height:1;color:var(--muted)}
 
 /* a entrada: os degraus sobem do 3º pro 1º, e depois aparecem os nomes e
-   as linhas (na primeira vez e na troca de aba) */
+   as linhas (na primeira vez que o ranking aparece) */
 .granking__panel.is-anim .rpodium__step{animation:step-up .7s var(--spring) backwards}
 .granking__panel.is-anim .rpodium__spot > :not(.rpodium__step){animation:fade-up .45s var(--spring) backwards}
 .granking__panel.is-anim .rpodium__spot:nth-child(3) .rpodium__step{animation-delay:.05s}
@@ -454,14 +442,6 @@
   .ldone__trow{font-size:14px}
   .granking{margin:16px -8px 0;padding:16px 12px 14px;border-radius:18px}
   .granking__title{font-size:17px}
-  /* nas abas, o nome curto em cima e a posição embaixo */
-  .granking__tab{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:1px 8px;padding:8px}
-  .granking__tab .itile{display:none}
-  .granking__long{display:none}
-  .granking__short{display:inline}
-  .granking__tabpos,.granking__tab[aria-selected="true"] .granking__tabpos{justify-self:start;padding:0;background:none;box-shadow:none;font-size:11px;font-weight:500;color:var(--muted)}
-  .granking__tab[aria-selected="true"] .granking__tabpos{font-weight:600;color:var(--k)}
-  .granking__tabvoce{position:static;width:auto;height:auto;overflow:visible;clip:auto}
   .granking__panel{padding:14px 12px}
   .rpodium{gap:6px}
   .rpodium__avatar{width:44px;height:44px;font-size:16px}
@@ -477,7 +457,6 @@
 @media (max-width:380px){
   .granking__btntext{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .granking__head .btn{padding:8px}
-  .granking__tab{padding:8px 9px;font-size:13.5px;letter-spacing:-.02em}
   .rpodium__spot .rrank__name{font-size:12.5px}
   .lconcept__face{width:40px;height:40px}
 }
