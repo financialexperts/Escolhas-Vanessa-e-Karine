@@ -56,7 +56,7 @@
   <section id="view-setup" class="panel" hidden></section>
   <section id="view-auth" class="panel auth" hidden
     data-auth-title="Entre para jogar."
-    data-auth-text="Com a sua conta, você joga o Ligue os pontos e as suas estrelas ficam guardadas."></section>
+    data-auth-text="Com a sua conta, você joga o Ligue os pontos, os seus pontos ficam guardados e você entra no ranking da turma."></section>
 
   <div id="view-app" hidden>
 
@@ -84,10 +84,10 @@
           </div>
         </div>
         <div class="fact fx">
-          <span class="itile itile--amber" data-icon="estrela"></span>
+          <span class="itile itile--amber" data-icon="trofeu"></span>
           <div class="fact__body">
-            <p class="fact__label">Estrelas</p>
-            <p class="fact__value" id="fact-stars">—</p>
+            <p class="fact__label">Por acerto</p>
+            <p class="fact__value" id="fact-points">—</p>
           </div>
         </div>
       </div>
@@ -155,7 +155,7 @@
       <ol class="lhow__steps">
         <li><strong>Arraste</strong> a linha do item até o conceito, <strong>ou toque</strong> no item e depois no conceito.</li>
         <li>Ligação certa trava na cor do conceito. Errada volta, e conta um erro.</li>
-        <li>Sem erros, <strong>3 estrelas</strong>. Com até 2 erros, 2 estrelas.</li>
+        <li id="how-points">Cada acerto vale pontos, e acertos seguidos valem mais. Quem faz mais pontos sobe no ranking da turma.</li>
       </ol>
     </aside>
   </section>
@@ -179,11 +179,14 @@
           </div>
         </div>
 
-        <!-- o placar da etapa: as estrelas desta partida, as ligações e os erros -->
+        <!-- o placar da etapa: os pontos desta partida (com a sequência de
+             acertos), as ligações e os erros -->
         <div class="lhud">
-          <div class="lhud__stars" id="hud-stars" role="img" aria-label="3 estrelas">
-            <span class="lhud__star is-on" data-icon="estrela"></span><span class="lhud__star is-on" data-icon="estrela"></span><span class="lhud__star is-on" data-icon="estrela"></span>
-          </div>
+          <p class="lhud__score">
+            <span class="lhud__label">Pontos</span>
+            <span class="lhud__points" id="hud-points">0</span>
+            <span class="lhud__combo" id="hud-combo" hidden></span>
+          </p>
           <div class="lhud__nums">
             <p class="lhud__num"><span class="lhud__label">Ligações</span><span class="lhud__val"><span id="hud-done">0</span>/<span id="hud-total">0</span></span></p>
             <p class="lhud__num lhud__num--err"><span class="lhud__label">Erros</span><span class="lhud__val" id="hud-errors">0</span></p>
@@ -201,6 +204,9 @@
         <button class="btn btn--ghost glass fx" type="button" id="btn-restart"><span data-icon="recomecar"></span>Recomeçar a etapa</button>
       </div>
     </div>
+
+    <!-- o ranking da turma (ligue-ranking.js monta) -->
+    <section class="card granking" id="ranking" aria-label="Ranking da turma"></section>
   </section>
 
   </div>
@@ -230,13 +236,20 @@
   </button>
 </div>
 
-<!-- a etapa concluída: as estrelas e o porquê de cada ligação -->
+<!-- a etapa concluída: os pontos (e de onde vieram), a posição no ranking e
+     o porquê de cada ligação -->
 <dialog class="ldone" id="done" aria-labelledby="done-title">
   <div class="ldone__scroll">
-    <div class="ldone__stars" id="done-stars" aria-hidden="true"></div>
+    <div class="ldone__score">
+      <span class="ldone__medal" id="done-medal" aria-hidden="true"></span>
+      <p class="ldone__points"><span class="ldone__num" id="done-points">0</span><span class="ldone__unit">pontos</span></p>
+      <p class="ldone__record" id="done-record" hidden></p>
+    </div>
     <p class="card__kicker ldone__kicker" id="done-kicker"></p>
     <h2 class="ldone__title" id="done-title"></h2>
     <p class="ldone__sub" id="done-sub"></p>
+    <ul class="ldone__tally" id="done-tally"></ul>
+    <p class="ldone__rank" id="done-rank" hidden></p>
     <div class="ldone__total" id="done-total" hidden></div>
     <p class="ldone__rtitle"><span class="itile itile--green itile--xs" data-icon="conferir"></span>As ligações certas, e por quê</p>
     <ul class="ldone__list" id="done-list"></ul>
@@ -262,6 +275,7 @@
 <script src="frontend/js/ligue.js"></script>
 <script src="frontend/js/ligue-fx.js"></script>
 <script src="frontend/js/ligue-board.js"></script>
+<script src="frontend/js/ligue-ranking.js"></script>
 <script src="frontend/js/auth.js"></script>
 <script src="frontend/js/google-auth.js"></script>
 <script src="frontend/js/ui.js"></script>

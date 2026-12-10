@@ -157,6 +157,7 @@
       res.finished = true;
       res.timeBonus = tb;
       res.result = result;
+      res.prev = old ? old.points : null;
     }
     res.points = s.points;
     save();
