@@ -70,9 +70,9 @@
 
       <div class="lfacts" role="group" aria-label="Como é o jogo">
         <div class="fact fx">
-          <span class="itile itile--violet" data-icon="camadas"></span>
+          <span class="itile itile--violet" data-icon="balanca"></span>
           <div class="fact__body">
-            <p class="fact__label">Etapas</p>
+            <p class="fact__label" id="fact-stages-label">Conceitos</p>
             <p class="fact__value" id="fact-stages">—</p>
           </div>
         </div>
@@ -108,11 +108,11 @@
         </defs>
         <!-- os dois itens -->
         <rect class="d-card" x="8" y="14" width="114" height="50" rx="12"/>
-        <image href="frontend/img/ligue/ativos-carro-app.jpg" x="16" y="22" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#demo-clip-a)"/>
+        <image href="frontend/img/ligue/ativos-carro-trabalho.jpg" x="16" y="22" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#demo-clip-a)"/>
         <rect class="d-text" x="58" y="29" width="52" height="7" rx="3.5"/>
         <rect class="d-text d-text--soft" x="58" y="42" width="36" height="7" rx="3.5"/>
         <rect class="d-card" x="8" y="100" width="114" height="50" rx="12"/>
-        <image href="frontend/img/ligue/ativos-tv.jpg" x="16" y="108" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#demo-clip-b)"/>
+        <image href="frontend/img/ligue/ativos-eletrodomesticos.jpg" x="16" y="108" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#demo-clip-b)"/>
         <rect class="d-text" x="58" y="115" width="46" height="7" rx="3.5"/>
         <rect class="d-text d-text--soft" x="58" y="128" width="30" height="7" rx="3.5"/>
         <!-- os dois conceitos -->
@@ -162,8 +162,9 @@
 
   <!-- ============ O JOGO ============ -->
   <section class="lgame" id="sec-game" aria-labelledby="stage-title">
-    <!-- as etapas, uma por aula (ligue-app.js monta) -->
-    <nav class="lstages" aria-label="Etapas do jogo">
+    <!-- as etapas (ligue-app.js monta; com uma etapa só, a faixa fica
+         escondida) -->
+    <nav class="lstages" id="stages-nav" aria-label="Etapas do jogo" hidden>
       <ol class="lstages__list" id="stages"></ol>
     </nav>
 

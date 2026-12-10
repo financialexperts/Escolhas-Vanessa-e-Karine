@@ -31,28 +31,60 @@ window.Session.ready(function (user) {
 
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 
+  // com uma etapa só (a de ativo ou passivo), o jogo não fala em etapas
+  var single = Catalog.list.length === 1;
+
+  // "ativo ou passivo", "a, b ou c"
+  function orList(names) {
+    names = names.map(function (n) { return n.toLowerCase(); });
+    return names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " ou " + names[names.length - 1];
+  }
+
   /* ============ a abertura ============ */
-  el("l-lead").textContent = "Ligue cada item ao conceito certo. São " + Catalog.list.length +
-    " etapas, uma para cada aula, com " + totalItems + " ligações no total. Acerte de primeira para ganhar as 3 estrelas de cada etapa.";
-  el("fact-stages").textContent = Catalog.list.length + " aulas";
+  if (single) {
+    var only = Catalog.list[0];
+    el("l-lead").textContent = "Ligue cada um dos " + only.items.length + " itens ao conceito certo: " +
+      orList(only.concepts.map(function (c) { return c.name; })) +
+      "? Acerte todos de primeira para ganhar as " + Catalog.maxStars + " estrelas.";
+    el("fact-stages-label").textContent = "Conceitos";
+    el("fact-stages").textContent = only.concepts.length;
+  } else {
+    el("l-lead").textContent = "Ligue cada item ao conceito certo. São " + Catalog.list.length +
+      " etapas, com " + totalItems + " ligações no total. Acerte de primeira para ganhar as " +
+      Catalog.maxStars + " estrelas de cada etapa.";
+    el("fact-stages-label").textContent = "Etapas";
+    el("fact-stages").textContent = Catalog.list.length;
+  }
   el("fact-links").textContent = totalItems;
   el("fact-stars").textContent = "até " + maxStars;
 
   function renderIntro() {
     var t = Game.totals();
     var started = Game.started();
-    el("btn-play-text").textContent = started ? "Continuar o jogo" : "Começar a jogar";
+    var s = Game.get(current);
+    el("btn-play-text").textContent = !started ? "Começar a jogar"
+      : single && s.finished ? "Jogar de novo" : "Continuar o jogo";
     var p = el("intro-progress");
     p.hidden = !started;
-    if (started) {
-      p.innerHTML = Icons.svg("estrela") + "<span>Você já tem <strong>" + t.stars + " de " + t.maxStars +
-        "</strong> estrelas e terminou <strong>" + t.finished + " de " + t.stages + "</strong> etapas.</span>";
-    }
+    if (!started) return;
+    p.innerHTML = Icons.svg("estrela") + (single
+      ? (s.best
+          ? "<span>Seu recorde: <strong>" + s.best + " de " + Catalog.maxStars + "</strong> estrelas.</span>"
+          : "<span>Você já começou: continue de onde parou.</span>")
+      : "<span>Você já tem <strong>" + t.stars + " de " + t.maxStars +
+        "</strong> estrelas e terminou <strong>" + t.finished + " de " + t.stages + "</strong> etapas.</span>");
   }
 
   el("btn-play").addEventListener("click", function () {
-    var next = Game.get(current).finished ? Game.nextOpen(current) : current;
-    if (next && next !== current) openStage(next);
+    if (single && Game.get(current).finished) {
+      // com uma etapa só, a terminada começa de novo (o recorde fica)
+      Game.restart(current);
+      openStage(current);
+      renderIntro();
+    } else {
+      var next = Game.get(current).finished ? Game.nextOpen(current) : current;
+      if (next && next !== current) openStage(next);
+    }
     scrollToStage();
   });
 
@@ -72,6 +104,8 @@ window.Session.ready(function (user) {
   }
 
   function renderChips() {
+    el("stages-nav").hidden = single;
+    if (single) return;
     el("stages").innerHTML = Catalog.list.map(function (st, i) {
       var s = Game.get(st.key);
       var on = st.key === current;
@@ -122,7 +156,8 @@ window.Session.ready(function (user) {
     var s = Game.get(key);
     var idx = Catalog.list.indexOf(st);
     el("stage-ico").innerHTML = Icons.tile(st.icon, st.tone, "itile--lg");
-    el("stage-kicker").textContent = "Etapa " + (idx + 1) + " de " + Catalog.list.length + " · Aula: " + st.lesson;
+    el("stage-kicker").textContent = (single ? "" : "Etapa " + (idx + 1) + " de " + Catalog.list.length + " · ") +
+      "Aula: " + st.lesson;
     el("stage-title").textContent = st.title;
     el("stage-lead").textContent = st.lead;
     board.render(st, s.order, s.done);
@@ -265,7 +300,8 @@ window.Session.ready(function (user) {
     var all = t.finished === t.stages;
     var next = Game.nextOpen(current);
 
-    el("done-kicker").textContent = "Etapa " + (idx + 1) + " de " + Catalog.list.length + " concluída";
+    el("done-kicker").textContent = single ? "Atividade concluída"
+      : "Etapa " + (idx + 1) + " de " + Catalog.list.length + " concluída";
     el("done-title").textContent = stars === 3 ? "Perfeito!" : stars === 2 ? "Mandou bem!" : "Etapa concluída!";
     el("done-sub").textContent = s.errors === 0
       ? "Você ligou tudo de primeira, sem nenhum erro."
@@ -273,9 +309,10 @@ window.Session.ready(function (user) {
         (stars < 3 ? ". Sem erros, são 3 estrelas: dá para tentar de novo!" : ".");
     el("done-stars").innerHTML = starsHTML(0, "ldone__star");
 
+    // o troféu de todas as etapas (com uma só, não faz sentido)
     var total = el("done-total");
-    total.hidden = !all;
-    if (all) {
+    total.hidden = single || !all;
+    if (!single && all) {
       total.innerHTML = Icons.tile("trofeu", "amber", "itile--lg") +
         "<div><p class=\"ldone__total-title\">Você terminou todas as etapas!</p>" +
         "<p>No total, você tem <strong>" + t.stars + " de " + t.maxStars + "</strong> estrelas.</p></div>";
