@@ -1,0 +1,408 @@
+/* ============ Ligue os pontos ============ */
+/* O visual que é só do jogo de ligar. O resto (cores, cartões, botões, a
+   barra do topo e o login) vem do styles.css. */
+
+:root{
+  --star:#FFC21A;
+  --star-ink:#D99A00;
+  --badge-check-light:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.5l3 3L12.5 5'/%3E%3C/svg%3E");
+}
+[data-theme="dark"]{
+  --star:#FFD24D;
+  --star-ink:#FFC21A;
+  --badge-check-light:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23151238' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.5l3 3L12.5 5'/%3E%3C/svg%3E");
+}
+
+/* as cores de cada conceito: --tone é a cor forte (linha, nome, ponto) e
+   --tone-soft o fundo claro */
+.tone-green{--tone:var(--accent-ink);--tone-soft:var(--accent-soft)}
+.tone-violet{--tone:var(--violet);--tone-soft:var(--violet-soft)}
+.tone-blue{--tone:var(--blue);--tone-soft:var(--blue-soft)}
+.tone-pink{--tone:var(--pink);--tone-soft:var(--pink-soft)}
+.tone-amber{--tone:var(--amber);--tone-soft:var(--amber-soft)}
+
+/* as estrelas (ícone "estrela"): apagadas são só o contorno */
+.lhud__star .ico,.lchip__star .ico,.ldone__star .ico{color:var(--line-strong);fill:color-mix(in srgb,var(--line-strong) 28%,transparent);transition:color .3s,fill .3s}
+.lhud__star.is-on .ico,.lchip__star.is-on .ico,.ldone__star.is-on .ico{color:var(--star-ink);fill:var(--star)}
+
+/* ---------- A abertura ---------- */
+.lintro{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;margin-top:36px;padding:28px 28px 28px 30px}
+.lintro__text{min-width:0}
+.lintro h1{margin-top:14px;font-size:clamp(32px,5.2vw,48px);line-height:1.02}
+.lintro .intro__lead{max-width:56ch}
+.lfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.lfacts .fact{padding:12px}
+.lfacts .fact__value{font-size:18px}
+.lintro__go{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin-top:24px}
+.lintro__go .btn{flex:0 0 auto;padding:13px 22px;font-size:15px}
+.lintro__progress{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-soft)}
+.lintro__progress .ico{flex:none;width:18px;height:18px;color:var(--star-ink);fill:var(--star)}
+.lintro__progress strong{color:var(--ink);font-weight:600}
+
+/* como jogar, com a demonstração */
+.lhow{align-self:start;padding:16px 16px 18px;border:1px solid color-mix(in srgb,var(--violet) 22%,var(--line));border-radius:18px;background:color-mix(in srgb,var(--violet) 5%,var(--surface))}
+.lhow__title{display:flex;align-items:center;gap:9px;font-family:var(--ff-display);font-weight:700;font-size:16px;letter-spacing:-.01em}
+.lhow__demo{display:block;width:100%;height:auto;margin:12px 0 6px;overflow:visible}
+.lhow__steps{margin:6px 0 0;padding-left:20px;font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
+.lhow__steps li + li{margin-top:6px}
+.lhow__steps strong{color:var(--ink);font-weight:600}
+.d-card{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.d-text{fill:var(--line-strong)}
+.d-text--soft{fill:var(--line)}
+.d-concept{stroke-width:1.5}
+.d-concept--green{fill:var(--accent-soft);stroke:var(--accent-ink)}
+.d-concept--pink{fill:var(--pink-soft);stroke:var(--pink)}
+.d-cname{font-family:var(--ff-display);font-weight:700;font-size:15px}
+.d-cname--green{fill:var(--accent-ink)}
+.d-cname--pink{fill:var(--pink)}
+.d-line{fill:none;stroke-width:3.5;stroke-linecap:round}
+.d-line--live{stroke:var(--violet)}
+.d-line--green{stroke:var(--accent-ink)}
+.d-line--pink{stroke:var(--pink)}
+.d-dot{fill:var(--surface);stroke:var(--violet);stroke-width:2.5}
+.d-dot--green{stroke:var(--accent-ink)}
+.d-dot--pink{stroke:var(--pink)}
+.d-finger__ring{fill:color-mix(in srgb,var(--violet) 16%,transparent);stroke:var(--violet);stroke-width:1.5}
+.d-finger__dot{fill:var(--violet)}
+
+/* ---------- As etapas do alto ---------- */
+.lgame{margin-top:26px;scroll-margin-top:calc(var(--header-h) + 12px)}
+.lstages{margin:0 -20px;padding:0 20px}
+.lstages__list{display:flex;gap:8px;margin:0;padding:4px 2px 12px;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lstages__list::-webkit-scrollbar{display:none}
+.lchip-cell{flex:1 0 auto;scroll-snap-align:center}
+.lchip{display:flex;align-items:center;gap:9px;width:100%;padding:7px 14px 7px 7px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow-sm);color:var(--ink-soft);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s,box-shadow .2s,transform .3s var(--spring)}
+@media (hover:hover){.lchip:not(.is-active):hover{border-color:var(--line-strong);transform:translateY(-1px)}}
+.lchip:active{transform:scale(.97)}
+.lchip__num{display:grid;place-items:center;flex:none;width:30px;height:30px;border:2px solid var(--line-strong);border-radius:50%;background:var(--surface);font-family:var(--ff-mono);font-weight:600;font-size:13px;color:var(--ink-soft);transition:background .2s,border-color .2s,color .2s}
+.lchip__body{min-width:0}
+.lchip__name{display:block;font-weight:600;font-size:13.5px;line-height:1.2;color:var(--ink);white-space:nowrap}
+.lchip__stars{display:flex;gap:1px;margin-top:3px}
+.lchip__star .ico{width:12px;height:12px;stroke-width:1.6}
+.lchip.is-active{border-color:var(--violet);box-shadow:0 0 0 3px color-mix(in srgb,var(--violet) 18%,transparent),var(--shadow-sm)}
+.lchip.is-active .lchip__num{border-color:var(--violet);background:var(--violet);color:var(--surface)}
+.lchip.is-done .lchip__num{border-color:var(--accent);background:var(--accent) var(--badge-check) center/14px no-repeat;color:transparent}
+
+/* ---------- A etapa ---------- */
+.lstage{padding:20px 22px 16px;scroll-margin-top:calc(var(--header-h) + 12px)}
+.lstage.is-in{animation:panelIn .45s cubic-bezier(.16,1,.3,1)}
+.lstage__head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:14px 24px}
+.lstage__title{min-width:0}
+.lstage__ico{flex:none}
+.lstage__lead{margin-top:6px;max-width:62ch;font-size:14.5px;color:var(--ink-soft)}
+.lstage .invcard__title{margin-top:4px}
+
+/* o placar da etapa */
+.lhud{display:flex;align-items:center;gap:16px;padding-top:2px}
+.lhud__stars{display:flex;gap:3px}
+.lhud__star .ico{width:28px;height:28px;stroke-width:1.5}
+.lhud__star.is-breaking .ico{animation:star-break .75s cubic-bezier(.36,.07,.19,.97)}
+@keyframes star-break{
+  0%{transform:scale(1);color:var(--star-ink);fill:var(--star)}
+  20%{transform:scale(1.3) rotate(-14deg);color:var(--danger);fill:color-mix(in srgb,var(--danger) 40%,transparent)}
+  45%{transform:scale(.78) rotate(12deg) translateY(3px)}
+  70%{transform:scale(1.05) rotate(-5deg)}
+  100%{transform:none}
+}
+.lhud__nums{display:flex;gap:16px}
+.lhud__num{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
+.lhud__label{font-family:var(--ff-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lhud__val{font-family:var(--ff-mono);font-weight:600;font-size:18px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.lhud__num.is-bump .lhud__val{animation:count-bump .5s var(--spring)}
+.lhud__num.is-shake .lhud__val{color:var(--danger);animation:lshake .5s cubic-bezier(.36,.07,.19,.97)}
+.lhud__sound .ico{position:absolute;top:50%;left:50%;width:18px;height:18px;transform:translate(-50%,-50%);color:var(--ink-soft)}
+.lprogress{grid-column:1 / -1;display:block;height:6px;border-radius:999px;background:color-mix(in srgb,var(--violet) 12%,transparent);overflow:hidden}
+.lprogress__fill{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--violet),var(--accent));transition:width .7s cubic-bezier(.16,1,.3,1)}
+
+.lstage__foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.lstage__tip{flex:1 1 260px;font-size:13.5px;color:var(--muted)}
+.lstage__foot .btn{flex:0 0 auto;padding:10px 16px}
+.lstage.is-finished .lstage__tip{color:var(--accent-ink);font-weight:500}
+
+/* ---------- O tabuleiro ---------- */
+/* três colunas: os itens, o vão (com os pontinhos) e os conceitos. O SVG
+   das linhas fica por cima de tudo e não pega toque. */
+.lboard{--gap:clamp(64px,15vw,190px);position:relative;margin-top:20px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lboard__svg{position:absolute;top:0;left:0;z-index:3;overflow:visible;pointer-events:none}
+.lboard__cols{display:grid;grid-template-columns:minmax(0,1.3fr) var(--gap) minmax(0,1fr);align-items:stretch}
+.lcol{display:flex;flex-direction:column;gap:10px;min-width:0;margin:0;padding:0;list-style:none}
+.lcol--concepts{justify-content:space-around;gap:14px}
+.lboard__gap{margin:6px 0;background-image:radial-gradient(circle,color-mix(in srgb,var(--ink) 18%,transparent) 1.3px,transparent 1.8px);background-size:16px 16px;background-position:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);opacity:.8}
+
+/* os cartões entram um depois do outro: os itens pela esquerda e os
+   conceitos pela direita */
+.lcell{position:relative;animation:cell-in .55s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 55ms + 60ms)}
+.lcell--item{--from:-22px}
+.lcell--concept{--from:22px;animation-delay:calc(var(--i,0) * 90ms + 180ms)}
+@keyframes cell-in{from{opacity:0;transform:translateX(var(--from)) scale(.96)}to{opacity:1;transform:none}}
+
+/* o ponto de cada cartão: é dele que a linha sai (e nele que ela chega) */
+.ldot{position:absolute;top:50%;z-index:2;width:18px;height:18px;margin-top:-9px;border:3px solid var(--tone,var(--violet));border-radius:50%;background:var(--surface);box-shadow:0 0 0 3px var(--surface);transition:transform .35s var(--spring),background .2s,border-color .2s}
+.ldot::after{content:"";position:absolute;inset:-8px;border:2px solid var(--tone,var(--violet));border-radius:50%;opacity:0}
+.litem .ldot{right:-10px}
+.lconcept .ldot{left:-10px}
+
+/* um item */
+.litem{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:76px;padding:8px 24px 8px 8px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm);color:var(--ink);font:inherit;text-align:left;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background-color .25s,box-shadow .25s,transform .35s var(--spring)}
+.litem:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+@media (hover:hover){
+  .litem:not(.is-done):not(.is-dragging):hover{border-color:color-mix(in srgb,var(--violet) 45%,var(--line));box-shadow:var(--shadow);transform:translateY(-2px)}
+  .litem:not(.is-done):hover .ldot{transform:scale(1.2)}
+}
+.litem__img{position:relative;flex:none;width:68px;height:68px;border-radius:12px;background:var(--surface-2)}
+.litem__img img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.litem__img.is-broken img{opacity:0}
+.litem__badge{position:absolute;right:-7px;bottom:-7px;width:26px;height:26px;border:2.5px solid var(--surface);border-radius:50%;background:var(--tone) var(--badge-check-light) center/14px no-repeat;transform:scale(0) rotate(-45deg);transition:transform .5s var(--spring)}
+.litem__name{flex:1;min-width:0;font-weight:600;font-size:15px;line-height:1.3;overflow-wrap:break-word;hyphens:auto}
+
+/* os pontos dos itens ainda soltos piscam de leve, um depois do outro */
+.litem:not(.is-done) .ldot::after{animation:dot-ping 3s ease-out infinite;animation-delay:calc(var(--i,0) * .4s + 1s)}
+.lboard.has-selection .litem:not(.is-selected) .ldot::after,
+.lboard.is-dragging .litem .ldot::after{animation:none}
+@keyframes dot-ping{0%{transform:scale(.55);opacity:.6}60%,100%{transform:scale(1.5);opacity:0}}
+
+/* o item marcado (toque) e o que está sendo puxado */
+.litem.is-selected,.litem.is-dragging{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 7%,var(--surface));box-shadow:0 0 0 4px color-mix(in srgb,var(--violet) 20%,transparent),var(--shadow)}
+.litem.is-selected{transform:translateX(5px)}
+.litem.is-dragging{transform:scale(.985);cursor:grabbing}
+.litem.is-selected .ldot,.litem.is-dragging .ldot{transform:scale(1.35);border-color:var(--violet);background:var(--violet)}
+
+/* o item já ligado: fica com a cor do conceito e ganha o selo */
+.litem.is-done{cursor:pointer;touch-action:auto;border-color:color-mix(in srgb,var(--tone) 55%,var(--line));background:color-mix(in srgb,var(--tone) 8%,var(--surface))}
+.litem.is-done .ldot{border-color:var(--tone);background:var(--tone)}
+.litem.is-done .litem__badge{transform:none}
+.litem.is-just-done{animation:item-yes .6s var(--spring)}
+@keyframes item-yes{0%{transform:none}35%{transform:scale(1.04)}100%{transform:none}}
+.litem.is-shake{animation:lshake .5s cubic-bezier(.36,.07,.19,.97);border-color:var(--danger);box-shadow:0 0 0 4px color-mix(in srgb,var(--danger) 18%,transparent)}
+@keyframes lshake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+
+/* tocou num conceito sem marcar um item: os itens soltos dão um pulinho */
+.lcol--items.is-nudge .litem:not(.is-done){animation:nudge .55s var(--spring)}
+@keyframes nudge{40%{transform:translateX(8px)}}
+
+/* um conceito */
+.lconcept{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%;padding:16px 16px 16px 24px;border:1.5px solid color-mix(in srgb,var(--tone) 38%,var(--line));border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--tone) 13%,var(--surface)),var(--surface) 72%);box-shadow:var(--shadow-sm);color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .35s var(--spring),box-shadow .25s,border-color .2s}
+.lconcept:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.lconcept__ico{width:40px;height:40px}
+.lconcept__body{display:block;min-width:0}
+.lconcept__name{display:block;font-family:var(--ff-display);font-weight:700;font-size:21px;letter-spacing:-.02em;line-height:1.1;color:var(--tone)}
+.lconcept__text{display:block;margin-top:5px;font-size:13.5px;line-height:1.35;color:var(--ink-soft)}
+.lconcept__count{position:absolute;top:10px;right:10px;display:grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--tone);color:var(--surface);font-family:var(--ff-mono);font-weight:600;font-size:12px;transform:scale(0);transition:transform .4s var(--spring)}
+.lconcept.has-links .lconcept__count{transform:none}
+.lconcept__count.is-bump{animation:count-bump .5s var(--spring)}
+@keyframes count-bump{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+
+/* com um item marcado, os conceitos "respiram" chamando o toque */
+.lboard.has-selection .lconcept{animation:breathe 1.5s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--tone) 18%,transparent),var(--shadow-sm)}}
+
+/* a linha chegou perto (ímã) */
+.lconcept.is-target{transform:scale(1.045);border-color:var(--tone);box-shadow:0 0 0 6px color-mix(in srgb,var(--tone) 22%,transparent),var(--shadow);animation:none}
+.lconcept.is-target .ldot{transform:scale(1.45);background:var(--tone)}
+@media (hover:hover){.lboard.has-selection .lconcept:hover{transform:scale(1.03)}}
+
+/* acertou: o conceito pula. Errou: ele treme, vermelho */
+.lconcept.is-hit{animation:concept-hit .6s var(--spring)}
+@keyframes concept-hit{0%{transform:scale(1.045)}35%{transform:scale(1.08)}100%{transform:none}}
+.lconcept.is-nope{animation:concept-nope .6s cubic-bezier(.36,.07,.19,.97)}
+@keyframes concept-nope{
+  0%,100%{transform:none}
+  12%{transform:translateX(-7px);border-color:var(--danger);box-shadow:0 0 0 6px color-mix(in srgb,var(--danger) 22%,transparent)}
+  28%{transform:translateX(7px)}
+  44%{transform:translateX(-5px)}
+  60%{transform:translateX(3px);border-color:var(--danger)}
+  76%{transform:translateX(-1px)}
+}
+
+/* ---------- As linhas ---------- */
+.lgrad-a{stop-color:var(--violet)}
+.lgrad-b{stop-color:var(--accent)}
+/* a que está sendo puxada: gradiente, brilho em volta e pontinhos andando */
+.llive__glow{fill:none;stroke:url(#ligue-grad);stroke-width:13;stroke-linecap:round;opacity:.2}
+.llive__core{fill:none;stroke:url(#ligue-grad);stroke-width:4.5;stroke-linecap:round}
+.llive__dash{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:1 11;opacity:.9;animation:march .45s linear infinite}
+@keyframes march{to{stroke-dashoffset:-12}}
+.llive__tip{fill:var(--accent);stroke:var(--surface);stroke-width:3}
+.llive__ring{fill:none;stroke:var(--accent);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:tip-ring 1s ease-out infinite}
+@keyframes tip-ring{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+.llive.is-wrong .llive__glow,.llive.is-wrong .llive__core{stroke:var(--danger)}
+.llive.is-wrong .llive__glow{opacity:.28}
+.llive.is-wrong .llive__tip{fill:var(--danger)}
+.llive.is-wrong .llive__ring{stroke:var(--danger)}
+.llive.is-wrong .llive__dash{opacity:0}
+
+/* as ligadas: na cor do conceito, com as pontas redondas */
+.lline{color:var(--tone)}
+.lline__glow{fill:none;stroke:currentColor;stroke-width:10;stroke-linecap:round;opacity:.13}
+.lline__core{fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round}
+.lline__shine{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;opacity:0}
+[data-theme="dark"] .lline__shine{stroke:#FFFDE8}
+.lline__cap{fill:currentColor;stroke:var(--surface);stroke-width:2.5;transform-box:fill-box;transform-origin:center}
+.lline.is-fresh .lline__glow{animation:glow-in 1s ease-out}
+@keyframes glow-in{0%{opacity:.55;stroke-width:20}100%{opacity:.13;stroke-width:10}}
+
+/* ---------- O recado do pé da tela ---------- */
+.lcoach{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:flex-start;gap:12px;width:min(600px,calc(100% - 24px));padding:12px 10px 12px 14px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 20px 44px -18px rgba(20,16,60,.5);transform:translateX(-50%)}
+.lcoach:not([hidden]){animation:coach-in .45s var(--spring)}
+.lcoach.is-leaving{animation:coach-out .22s ease-in forwards}
+@keyframes coach-in{from{opacity:0;transform:translate(-50%,26px) scale(.95)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes coach-out{to{opacity:0;transform:translate(-50%,18px)}}
+.lcoach--ok{border-color:color-mix(in srgb,var(--accent-ink) 40%,var(--line))}
+.lcoach--erro{border-color:color-mix(in srgb,var(--danger) 45%,var(--line))}
+.lcoach__ico{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:12px}
+.lcoach__ico .ico{width:20px;height:20px}
+.lcoach--ok .lcoach__ico{background:var(--accent-soft);color:var(--accent-ink)}
+.lcoach--erro .lcoach__ico{background:color-mix(in srgb,var(--danger) 13%,var(--surface));color:var(--danger)}
+.lcoach--info .lcoach__ico{background:var(--violet-soft);color:var(--violet)}
+.lcoach--ok:not([hidden]) .lcoach__ico .ico-line{animation:ico-draw .6s .15s ease-out both}
+.lcoach--erro:not([hidden]) .lcoach__ico .ico{animation:ico-shake .5s .1s ease}
+.lcoach__body{flex:1;min-width:0}
+.lcoach__title{font-family:var(--ff-display);font-weight:700;font-size:16.5px;letter-spacing:-.01em;line-height:1.25}
+.lcoach--ok .lcoach__title{color:var(--accent-ink)}
+.lcoach--erro .lcoach__title{color:var(--danger)}
+.lcoach--info .lcoach__title{color:var(--violet)}
+.lcoach__text{margin-top:3px;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.lcoach__text strong{color:var(--ink);font-weight:600}
+.lcoach__pair{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:4px}
+.lcoach__arrow{color:var(--muted)}
+.lcoach__lost{display:block;margin-top:4px;font-weight:600;color:var(--amber)}
+.lcoach__close{flex:none;display:grid;place-items:center;width:32px;height:32px;margin:-4px 0 -4px 0;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}
+.lcoach__close:hover{color:var(--ink);background:var(--surface-2)}
+.lcoach__close svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+
+/* a etiqueta de um conceito, com a cor dele */
+.ltag,.ldone__tag{display:inline-flex;align-items:center;padding:2px 9px;border:1px solid color-mix(in srgb,var(--tone) 35%,transparent);border-radius:999px;background:var(--tone-soft);color:var(--tone);font-weight:600;font-size:12.5px;line-height:1.4;white-space:nowrap}
+
+/* ---------- A etapa concluída ---------- */
+.ldone{width:min(560px,calc(100% - 24px));max-width:none;max-height:min(88vh,760px);margin:auto;padding:0;border:1px solid var(--line);border-radius:24px;background:var(--surface);color:var(--ink);box-shadow:0 30px 80px -20px rgba(15,12,41,.6);overflow:hidden}
+.ldone[open]{display:flex;flex-direction:column}
+.ldone::backdrop{background:rgba(15,12,41,.5);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.ldone.is-in{animation:done-in .6s var(--spring)}
+@keyframes done-in{from{opacity:0;transform:translateY(34px) scale(.94)}to{opacity:1;transform:none}}
+.ldone__scroll{flex:1 1 auto;min-height:0;padding:30px 26px 10px;overflow-y:auto;overscroll-behavior:contain;text-align:center}
+.ldone__stars{display:flex;align-items:flex-end;justify-content:center;gap:8px;height:74px}
+.ldone__star{position:relative;display:block}
+.ldone__star .ico{width:54px;height:54px;stroke-width:1.3}
+.ldone__star:nth-child(2) .ico{width:70px;height:70px}
+.ldone__star.is-on .ico{animation:star-in .65s var(--spring)}
+@keyframes star-in{0%{transform:scale(.2) rotate(-50deg)}60%{transform:scale(1.25) rotate(8deg)}100%{transform:none}}
+.ldone__kicker{margin-top:14px}
+.ldone__title{margin-top:6px;font-size:clamp(28px,6vw,36px);line-height:1.08}
+.ldone__sub{margin-top:8px;font-size:15px;color:var(--ink-soft)}
+.ldone__total{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--amber) 30%,transparent);border-radius:16px;background:var(--amber-soft);text-align:left;font-size:14.5px;color:var(--ink-soft)}
+.ldone__total strong{color:var(--ink)}
+.ldone__total-title{font-family:var(--ff-display);font-weight:700;font-size:17px;color:var(--ink)}
+.ldone__rtitle{display:flex;align-items:center;gap:9px;margin-top:24px;font-family:var(--ff-display);font-weight:700;font-size:16px;text-align:left}
+.ldone__list{margin:10px 0 0;padding:0;list-style:none;text-align:left}
+.ldone__row{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.ldone__img{flex:none;width:52px;height:52px;border-radius:12px;object-fit:cover;background:var(--surface-2)}
+.ldone__body{min-width:0}
+.ldone__pair{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.ldone__name{font-weight:600;font-size:14.5px;line-height:1.35}
+.ldone__why{margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--ink-soft)}
+.ldone__actions{display:flex;gap:10px;padding:14px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}
+.ldone__actions .btn{padding:13px 14px}
+
+/* ---------- O canvas das faíscas e do confete ---------- */
+/* Onde o navegador sabe, ele vai para a camada de cima (popover), pra as
+   faíscas aparecerem até por cima da janela da etapa concluída. */
+.lfx{position:fixed;inset:0;z-index:90;width:100vw;height:100vh;margin:0;padding:0;border:0;background:transparent;overflow:hidden;pointer-events:none}
+.lfx:popover-open{inset:0;width:100vw;height:100vh;max-width:none;max-height:none}
+
+/* ---------- Os créditos das fotos ---------- */
+.lcredits{max-width:760px;margin:12px auto;text-align:left;font-size:12.5px}
+.lcredits summary{cursor:pointer;text-align:center;color:var(--ink-soft)}
+.lcredits ul{margin:12px 0 0;padding-left:18px;columns:2 280px;column-gap:28px}
+.lcredits li{break-inside:avoid;margin-bottom:5px}
+.lcredits a{color:inherit}
+
+/* ---------- Telas médias ---------- */
+@media (max-width:900px){
+  .lintro{grid-template-columns:1fr;gap:20px}
+  .lhow{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);column-gap:20px;align-items:center}
+  .lhow__title{grid-column:1 / -1}
+  .lstage__head{grid-template-columns:1fr}
+  .lhud{justify-content:space-between}
+  .litem__img{width:58px;height:58px}
+  .litem__name{font-size:14.5px}
+  .lconcept__name{font-size:19px}
+}
+
+/* ---------- Celular ---------- */
+/* As duas colunas continuam lado a lado (é o jogo), só que mais justas: a
+   foto menor, os textos menores e o vão das linhas mais estreito. */
+@media (max-width:600px){
+  .lintro{margin-top:22px;padding:22px 18px 20px}
+  .lfacts{gap:6px}
+  .lfacts .fact{flex-direction:column;align-items:flex-start;gap:8px;padding:10px}
+  .lfacts .itile{width:32px;height:32px;border-radius:10px}
+  .lfacts .fact__label{font-size:9.5px}
+  .lfacts .fact__value{font-size:15.5px}
+  .lintro__go .btn{flex:1 1 100%}
+  .lhow{display:block}
+  .lhow__demo{max-width:300px;margin-left:auto;margin-right:auto}
+  .lstages{margin:0 -16px;padding:0 16px}
+  .lchip{padding:6px 12px 6px 6px}
+  .lchip__num{width:27px;height:27px;font-size:12px}
+  .lchip__name{font-size:12.5px}
+  .lstage{margin:0 -8px;padding:16px 12px 14px;border-radius:18px}
+  .lstage .head{gap:12px}
+  .lstage .itile--lg{width:42px;height:42px;border-radius:12px}
+  .lstage__lead{font-size:13.5px}
+  .lhud{gap:10px}
+  .lhud__star .ico{width:24px;height:24px}
+  .lhud__nums{gap:12px}
+  .lhud__val{font-size:16px}
+
+  .lboard{--gap:46px;margin-top:16px}
+  .lboard__cols{grid-template-columns:minmax(0,1.42fr) var(--gap) minmax(0,1fr)}
+  .lcol{gap:8px}
+  .lcol--concepts{gap:10px}
+  .litem{gap:9px;min-height:62px;padding:6px 15px 6px 6px;border-radius:14px}
+  .litem__img{width:46px;height:46px;border-radius:10px}
+  .litem__badge{right:-5px;bottom:-5px;width:21px;height:21px;border-width:2px;background-size:11px}
+  .litem__name{font-size:12.5px;line-height:1.25}
+  .ldot{width:16px;height:16px;margin-top:-8px;border-width:2.5px}
+  .litem .ldot{right:-9px}
+  .lconcept .ldot{left:-9px}
+  .lconcept{gap:7px;padding:12px 10px 12px 15px;border-radius:15px}
+  .lconcept__ico{width:30px;height:30px;border-radius:9px}
+  .lconcept__name{font-size:15.5px}
+  .lconcept__text{margin-top:3px;font-size:11.5px;line-height:1.3}
+  .lconcept__count{top:6px;right:6px;min-width:20px;height:20px;padding:0 5px;font-size:11px}
+  .litem.is-selected{transform:translateX(3px)}
+
+  .lstage__foot{flex-direction:column;align-items:stretch}
+  .lstage__foot .btn{width:100%}
+
+  .lcoach{bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:10px 8px 10px 12px;border-radius:16px}
+  .lcoach__ico{width:32px;height:32px;border-radius:10px}
+  .lcoach__title{font-size:15.5px}
+  .lcoach__text{font-size:13.5px}
+
+  /* a janela da etapa concluída vira uma folha que sobe do pé da tela */
+  .ldone{width:100%;max-height:92vh;margin:auto 0 0;border-radius:24px 24px 0 0;border-bottom:0}
+  .ldone.is-in{animation:sheet-in .5s cubic-bezier(.16,1,.3,1)}
+  .ldone__scroll{padding:24px 18px 8px}
+  .ldone__star .ico{width:46px;height:46px}
+  .ldone__star:nth-child(2) .ico{width:60px;height:60px}
+  .ldone__stars{height:64px}
+  .ldone__actions{padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+}
+@keyframes sheet-in{from{transform:translateY(100%)}to{transform:none}}
+
+@media (max-width:370px){
+  .lboard{--gap:38px}
+  .litem{padding-right:13px}
+  .litem__img{width:40px;height:40px}
+  .litem__name{font-size:12px}
+  .lconcept{padding:10px 8px 10px 13px}
+  .lconcept__ico{display:none}
+  .lconcept__name{font-size:14.5px}
+  .lhud__label{font-size:9px}
+}
+
+/* ---------- Menos movimento ---------- */
+@media (prefers-reduced-motion:reduce){
+  .lcell,.litem,.lconcept,.ldone,.lcoach,.llive__dash,.llive__ring{animation:none!important}
+}
