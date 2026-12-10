@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ligue os pontos - Vanessa e Karine</title>
+<meta name="description" content="Ligue cada item ao conceito certo: ativos e passivos, fluxo de caixa, as 3 caixas, os 3 passos, renda, investimentos e juros.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F7FA" id="meta-theme-color">
+<link rel="icon" type="image/png" href="frontend/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="frontend/css/styles.css">
+<link rel="stylesheet" href="frontend/css/ligue.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="index.html" aria-label="Ir para o exercício da Vanessa e da Karine">
+      <img class="brand__logo brand__logo--light" src="frontend/img/finexperts-preto.png" alt="Financial Experts">
+      <img class="brand__logo brand__logo--dark" src="frontend/img/financial-experts-branco.png" alt="Financial Experts">
+    </a>
+    <span class="brand__sep" aria-hidden="true"></span>
+
+    <!-- as abas do sistema: a mesma lista em todas as páginas, com a da
+         página aberta marcada no aria-current -->
+    <nav class="tabs" aria-label="Atividades">
+      <a class="tabs__link fx" href="index.html"><span data-icon="balanca"></span><span class="tabs__text">Vanessa e Karine</span></a>
+      <a class="tabs__link fx" href="ligue-os-pontos.html" aria-current="page"><span data-icon="ligar"></span><span class="tabs__text">Ligue os pontos</span></a>
+    </nav>
+
+    <!-- quem entrou e o botão de sair (session.js) -->
+    <div class="userbox" id="userbox" hidden>
+      <span class="userbox__name" id="userbox-name"></span>
+      <button class="btn btn--ghost glass btn--sm" id="btn-logout" type="button">Sair</button>
+    </div>
+
+    <button class="iconbtn glass" id="tema" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ O LOGIN ============ -->
+  <!-- até alguém entrar, o session.js mostra uma destas telas no lugar do
+       jogo; a de entrar / criar conta é montada pelo auth.js -->
+  <section id="view-loading" class="loading">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Carregando…</p>
+  </section>
+  <section id="view-setup" class="panel" hidden></section>
+  <section id="view-auth" class="panel auth" hidden></section>
+
+  <div id="view-app" hidden>
+
+  <!-- ============ A ABERTURA ============ -->
+  <!-- os números vêm de backend/js/ligue-etapas.js (ligue-app.js põe) -->
+  <section class="card lintro" aria-labelledby="intro-title">
+    <div class="lintro__text">
+      <p class="card__kicker intro__tag"><span data-icon="ligar"></span>Jogo de ligar</p>
+      <h1 id="intro-title">Ligue os pontos</h1>
+      <p class="intro__lead" id="l-lead"></p>
+
+      <div class="lfacts" role="group" aria-label="Como é o jogo">
+        <div class="fact fx">
+          <span class="itile itile--violet" data-icon="camadas"></span>
+          <div class="fact__body">
+            <p class="fact__label">Etapas</p>
+            <p class="fact__value" id="fact-stages">—</p>
+          </div>
+        </div>
+        <div class="fact fx">
+          <span class="itile itile--blue" data-icon="ligar"></span>
+          <div class="fact__body">
+            <p class="fact__label">Ligações</p>
+            <p class="fact__value" id="fact-links">—</p>
+          </div>
+        </div>
+        <div class="fact fx">
+          <span class="itile itile--amber" data-icon="estrela"></span>
+          <div class="fact__body">
+            <p class="fact__label">Estrelas</p>
+            <p class="fact__value" id="fact-stars">—</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lintro__go">
+        <button class="btn btn--primary glass fx" type="button" id="btn-play"><span data-icon="foguete"></span><span id="btn-play-text">Começar a jogar</span></button>
+        <p class="lintro__progress" id="intro-progress" hidden></p>
+      </div>
+    </div>
+
+    <!-- como jogar: uma demonstração que se repete (o dedo liga dois itens) -->
+    <aside class="lhow" aria-labelledby="how-title">
+      <p class="lhow__title" id="how-title"><span class="itile itile--violet itile--xs" data-icon="ligar"></span>Como jogar</p>
+      <svg class="lhow__demo" viewBox="0 0 284 172" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="demo-clip-a"><rect x="16" y="22" width="34" height="34" rx="8"/></clipPath>
+          <clipPath id="demo-clip-b"><rect x="16" y="108" width="34" height="34" rx="8"/></clipPath>
+        </defs>
+        <!-- os dois itens -->
+        <rect class="d-card" x="8" y="14" width="114" height="50" rx="12"/>
+        <image href="frontend/img/ligue/ativos-carro-app.jpg" x="16" y="22" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#demo-clip-a)"/>
+        <rect class="d-text" x="58" y="29" width="52" height="7" rx="3.5"/>
+        <rect class="d-text d-text--soft" x="58" y="42" width="36" height="7" rx="3.5"/>
+        <rect class="d-card" x="8" y="100" width="114" height="50" rx="12"/>
+        <image href="frontend/img/ligue/ativos-tv.jpg" x="16" y="108" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#demo-clip-b)"/>
+        <rect class="d-text" x="58" y="115" width="46" height="7" rx="3.5"/>
+        <rect class="d-text d-text--soft" x="58" y="128" width="30" height="7" rx="3.5"/>
+        <!-- os dois conceitos -->
+        <rect class="d-concept d-concept--pink" x="176" y="14" width="100" height="50" rx="12">
+          <animate attributeName="stroke-width" dur="5.2s" repeatCount="indefinite" keyTimes="0;0.55;0.58;0.66;1" values="1.5;1.5;4;1.5;1.5"/>
+        </rect>
+        <text class="d-cname d-cname--pink" x="196" y="44">Passivo</text>
+        <rect class="d-concept d-concept--green" x="176" y="100" width="100" height="50" rx="12">
+          <animate attributeName="stroke-width" dur="5.2s" repeatCount="indefinite" keyTimes="0;0.26;0.29;0.37;1" values="1.5;1.5;4;1.5;1.5"/>
+        </rect>
+        <text class="d-cname d-cname--green" x="196" y="130">Ativo</text>
+        <!-- as linhas: primeiro roxa (puxando), depois na cor do conceito -->
+        <g>
+          <animate attributeName="opacity" dur="5.2s" repeatCount="indefinite" keyTimes="0;0.86;0.94;1" values="1;1;0;0"/>
+          <path class="d-line d-line--live" pathLength="1" d="M122,39 C150,39 148,125 176,125">
+            <animate attributeName="stroke-dashoffset" dur="5.2s" repeatCount="indefinite" keyTimes="0;0.07;0.27;1" values="1;1;0;0"/>
+          </path>
+          <path class="d-line d-line--green" d="M122,39 C150,39 148,125 176,125" opacity="0">
+            <animate attributeName="opacity" dur="5.2s" repeatCount="indefinite" keyTimes="0;0.27;0.3;1" values="0;0;1;1"/>
+          </path>
+          <path class="d-line d-line--live" pathLength="1" d="M122,125 C150,125 148,39 176,39">
+            <animate attributeName="stroke-dashoffset" dur="5.2s" repeatCount="indefinite" keyTimes="0;0.36;0.56;1" values="1;1;0;0"/>
+          </path>
+          <path class="d-line d-line--pink" d="M122,125 C150,125 148,39 176,39" opacity="0">
+            <animate attributeName="opacity" dur="5.2s" repeatCount="indefinite" keyTimes="0;0.56;0.59;1" values="0;0;1;1"/>
+          </path>
+        </g>
+        <circle class="d-dot" cx="122" cy="39" r="5"/>
+        <circle class="d-dot" cx="122" cy="125" r="5"/>
+        <circle class="d-dot d-dot--pink" cx="176" cy="39" r="5"/>
+        <circle class="d-dot d-dot--green" cx="176" cy="125" r="5"/>
+        <!-- o dedo -->
+        <g class="d-finger" opacity="0">
+          <animate attributeName="opacity" dur="5.2s" repeatCount="indefinite" keyTimes="0;0.03;0.07;0.27;0.31;0.33;0.36;0.56;0.62;1" values="0;0;1;1;0;0;1;1;0;0"/>
+          <animateMotion dur="5.2s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.07;0.27;0.33;0.36;0.56;1" keyPoints="0;0;0.5;0.5;0.5;1;1" path="M122,39 C150,39 148,125 176,125 M122,125 C150,125 148,39 176,39"/>
+          <circle r="11" class="d-finger__ring"/>
+          <circle r="6" class="d-finger__dot"/>
+        </g>
+      </svg>
+      <ol class="lhow__steps">
+        <li><strong>Arraste</strong> a linha do item até o conceito, <strong>ou toque</strong> no item e depois no conceito.</li>
+        <li>Ligação certa trava na cor do conceito. Errada volta, e conta um erro.</li>
+        <li>Sem erros, <strong>3 estrelas</strong>. Com até 2 erros, 2 estrelas.</li>
+      </ol>
+    </aside>
+  </section>
+
+  <!-- ============ O JOGO ============ -->
+  <section class="lgame" id="sec-game" aria-labelledby="stage-title">
+    <!-- as etapas, uma por aula (ligue-app.js monta) -->
+    <nav class="lstages" aria-label="Etapas do jogo">
+      <ol class="lstages__list" id="stages"></ol>
+    </nav>
+
+    <div class="card lstage" id="stage">
+      <header class="lstage__head">
+        <div class="lstage__title head">
+          <span id="stage-ico" class="lstage__ico"></span>
+          <div>
+            <p class="card__kicker" id="stage-kicker"></p>
+            <h2 class="invcard__title" id="stage-title"></h2>
+            <p class="lstage__lead" id="stage-lead"></p>
+          </div>
+        </div>
+
+        <!-- o placar da etapa: as estrelas desta partida, as ligações e os erros -->
+        <div class="lhud">
+          <div class="lhud__stars" id="hud-stars" role="img" aria-label="3 estrelas">
+            <span class="lhud__star is-on" data-icon="estrela"></span><span class="lhud__star is-on" data-icon="estrela"></span><span class="lhud__star is-on" data-icon="estrela"></span>
+          </div>
+          <div class="lhud__nums">
+            <p class="lhud__num"><span class="lhud__label">Ligações</span><span class="lhud__val"><span id="hud-done">0</span>/<span id="hud-total">0</span></span></p>
+            <p class="lhud__num lhud__num--err"><span class="lhud__label">Erros</span><span class="lhud__val" id="hud-errors">0</span></p>
+          </div>
+          <button class="iconbtn glass lhud__sound" id="btn-sound" type="button" aria-pressed="true" aria-label="Desligar o som"></button>
+        </div>
+        <span class="lprogress" aria-hidden="true"><span class="lprogress__fill" id="hud-bar"></span></span>
+      </header>
+
+      <!-- o tabuleiro: os itens, os conceitos e as linhas (ligue-board.js) -->
+      <div class="lboard" id="board"></div>
+
+      <div class="lstage__foot">
+        <p class="lstage__tip" id="stage-tip"></p>
+        <button class="btn btn--ghost glass fx" type="button" id="btn-restart"><span data-icon="recomecar"></span>Recomeçar a etapa</button>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>As situações deste jogo são exemplos para a aula. As fotos são de bancos de imagens com licença livre.</p>
+    <details class="lcredits" id="credits">
+      <summary>Créditos das fotos</summary>
+      <ul id="credits-list"></ul>
+    </details>
+    <p>Copyright © 2026 Financial Experts.</p>
+  </div>
+</footer>
+
+<!-- o recado de cada ligação (certa, errada) -->
+<div class="lcoach" id="coach" role="status" aria-live="polite" hidden>
+  <span class="lcoach__ico" id="coach-ico" aria-hidden="true"></span>
+  <div class="lcoach__body">
+    <p class="lcoach__title" id="coach-title"></p>
+    <p class="lcoach__text" id="coach-text"></p>
+  </div>
+  <button class="lcoach__close" id="coach-close" type="button" aria-label="Fechar o recado">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+  </button>
+</div>
+
+<!-- a etapa concluída: as estrelas e o porquê de cada ligação -->
+<dialog class="ldone" id="done" aria-labelledby="done-title">
+  <div class="ldone__scroll">
+    <div class="ldone__stars" id="done-stars" aria-hidden="true"></div>
+    <p class="card__kicker ldone__kicker" id="done-kicker"></p>
+    <h2 class="ldone__title" id="done-title"></h2>
+    <p class="ldone__sub" id="done-sub"></p>
+    <div class="ldone__total" id="done-total" hidden></div>
+    <p class="ldone__rtitle"><span class="itile itile--green itile--xs" data-icon="conferir"></span>As ligações certas, e por quê</p>
+    <ul class="ldone__list" id="done-list"></ul>
+  </div>
+  <div class="ldone__actions">
+    <button class="btn btn--ghost glass fx" type="button" id="done-again"><span data-icon="recomecar"></span>Jogar de novo</button>
+    <button class="btn btn--primary glass fx" type="button" id="done-next" autofocus><span data-icon="avancar"></span><span id="done-next-text">Próxima etapa</span></button>
+  </div>
+</dialog>
+
+<!-- as faíscas e o confete (ligue-fx.js): por cima de tudo, sem pegar toque -->
+<canvas class="lfx" id="fx-canvas" aria-hidden="true"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="frontend/js/config.js"></script>
+<script src="frontend/js/supabaseClient.js"></script>
+<!-- os dados vêm antes: os módulos do frontend leem deles assim que carregam -->
+<script src="backend/js/scenario.js"></script>
+<script src="backend/js/ligue-etapas.js"></script>
+<script src="backend/js/ligue-creditos.js"></script>
+<script src="frontend/js/format.js"></script>
+<script src="frontend/js/icons.js"></script>
+<script src="frontend/js/ligue.js"></script>
+<script src="frontend/js/ligue-fx.js"></script>
+<script src="frontend/js/ligue-board.js"></script>
+<script src="frontend/js/auth.js"></script>
+<script src="frontend/js/ui.js"></script>
+<script src="frontend/js/session.js"></script>
+<script src="frontend/js/ligue-app.js"></script>
+</body>
+</html>
