@@ -277,6 +277,9 @@
 .ldone{width:min(560px,calc(100% - 24px));max-width:none;max-height:min(88vh,760px);margin:auto;padding:0;border:1px solid var(--line);border-radius:24px;background:var(--surface);color:var(--ink);box-shadow:0 30px 80px -20px rgba(15,12,41,.6);overflow:hidden}
 .ldone[open]{display:flex;flex-direction:column}
 .ldone::backdrop{background:rgba(15,12,41,.5);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+/* no tema escuro, o fundo e a sombra em preto (como no Fluxo de Caixa), sem o azul-marinho */
+[data-theme="dark"] .ldone{box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+[data-theme="dark"] .ldone::backdrop{background:rgba(0,0,0,.62)}
 .ldone.is-in{animation:done-in .6s var(--spring)}
 @keyframes done-in{from{opacity:0;transform:translateY(34px) scale(.94)}to{opacity:1;transform:none}}
 .ldone__scroll{flex:1 1 auto;min-height:0;padding:30px 26px 10px;overflow-y:auto;overscroll-behavior:contain;text-align:center}
