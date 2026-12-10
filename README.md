@@ -1,8 +1,9 @@
 # Equilibrista de Escolhas – Vanessa e Karine
 
-Uma atividade, com um login na frente:
+Uma atividade e um jogo, com um login na frente:
 
 - **Vanessa e Karine** (`index.html`): o exercício em que o próprio aluno faz os cálculos da planilha "Escolhas Karine e Vanessa - PROFESSOR". São as 4 decisões que a Vanessa e a Karine tomaram ao longo de 40 anos. Em cada uma, ele usa os dados da história para preencher as contas, confere as respostas e, no fim, calcula a diferença total entre as duas (R$ 2.054.300,00). As 4 decisões e a diferença total são 5 etapas, feitas uma de cada vez: a próxima só abre quando todos os cálculos da etapa estão certos.
+- **Ligue os pontos** (`ligue-os-pontos.html`): um jogo de ligar, da mesma aula. O aluno puxa uma linha de cada item (com a foto) até o conceito certo, **ativo** ou **passivo**. São 12 itens, 6 de cada lado. Cada acerto vale pontos, e o melhor resultado de cada aluno entra no ranking da turma. Veja [O jogo Ligue os pontos](#o-jogo-ligue-os-pontos).
 - **O login** é o mesmo do Fluxo de Caixa, com o mesmo banco (Supabase): quem já tem conta lá entra aqui com o mesmo e-mail e a mesma senha. Veja [O login](#o-login).
 
 Não tem build nem instalação: é uma página `.html` + alguns arquivos `.js` e `.css` estáticos, na mesma identidade visual do Simulador de Renda da Laura. As contas ficam no Supabase do Fluxo de Caixa. Para rodar, basta publicar a pasta no GitHub Pages (ou abrir o `index.html` no navegador, com internet, por causa do login).
@@ -44,6 +45,28 @@ Não tem build nem instalação: é uma página `.html` + alguns arquivos `.js` 
 7. **A diferença total.** A última etapa é a última célula da planilha. Ela mostra a diferença de cada decisão e pede a soma, e só abre com as 4 decisões certas. Com a diferença total certa, aparece a diferença final. Ela traz o número da aula, R$ 2.054.300,00 (que conta de zero até o valor), o resultado da Vanessa e o da Karine e quantos cálculos o aluno acertou. Depois vem uma linha por decisão com quanto da diferença final veio dela, o que os números mostram e as perguntas do slide de reflexão.
 
 **Recomeçar o exercício** apaga tudo e volta ao começo. Se já tem alguma coisa feita, pergunta antes.
+
+---
+
+## O jogo Ligue os pontos
+
+A página `ligue-os-pontos.html` abre pela aba **Ligue os pontos**, no alto. Ela usa o mesmo login: quem não entrou vê a tela de entrar.
+
+1. **A abertura.** Diz a regra, quantos conceitos e ligações são e quanto vale cada acerto, com um exemplo animado de uma ligação. Quem já jogou vê o seu recorde.
+
+2. **O tabuleiro.** À esquerda, os 12 itens com a foto, numa ordem nova a cada partida. À direita, os dois conceitos: **Ativo** (põe dinheiro no seu bolso), em verde, e **Passivo** (tira dinheiro do seu bolso), em azul. O aluno arrasta a linha do item até o conceito, ou toca no item e depois no conceito. Perto do conceito, a linha é puxada pra ele. No celular, levando o dedo perto da borda de cima ou de baixo, a página rola sozinha.
+
+3. **Acerto e erro.** No acerto, a linha fica na cor do conceito, o item ganha o selo, saem faíscas e aparece o porquê. No erro, a linha fica vermelha, treme e volta, e aparece uma dica (sem dar a resposta). O vermelho é só do erro. Tem som (dá pra desligar no botão do placar) e, no celular, vibração.
+
+4. **Os pontos.** Cada acerto vale 100. Acertos seguidos, sem erro no meio, valem mais: o 2º seguido ganha +20, o 3º +40, e assim por diante, até +100 por acerto. Cada erro tira 40 e zera a sequência (o placar não fica abaixo de zero). No fim, quem termina rápido ganha bônus: a folga é de 8 segundos por item, e cada segundo que sobra vale 5 pontos. Uma pausa longa entre duas ligações conta no máximo 20 segundos, e o tempo com a página escondida (outra aba, celular bloqueado) não conta.
+
+5. **O fim.** Abre um quadro com os pontos (contando de 0 até o total), de onde eles vieram (acertos, sequência, tempo e erros), se foi recorde, a posição no ranking e o porquê de cada item. **Jogar de novo** começa outra partida, com os itens em outra ordem. O recorde fica.
+
+6. **O ranking da turma.** Fica embaixo do tabuleiro e mostra só os pontos: o pódio com os 3 primeiros e a lista até o 10º, com a linha de quem está jogando marcada. Vale o melhor resultado de cada aluno. Ele se atualiza sozinho a cada 20 segundos e no botão **Atualizar**.
+
+O ranking fica no Supabase do login, na tabela `game_scores`, a mesma do "Qual é a caixa?" (Teoria das caixas). A coluna `game` separa os jogos (aqui é `ligue-os-pontos`), e cada aluno tem uma linha, com o nome do login e o placar. Cada um só grava a própria linha. Sem a tabela, o jogo funciona igual e, no lugar do ranking, aparece um aviso. **Não apague essa tabela**: ela também guarda o jogo da Teoria das caixas.
+
+As fotos dos itens ficam em `frontend/img/ligue/`, com o nome `ativos-<item>.jpg` (320 × 320). Elas vêm de bancos de imagens com licença livre, e os créditos aparecem no rodapé da página (`backend/js/ligue-creditos.js`) e em `frontend/img/ligue/CREDITOS.md`.
 
 ---
 
@@ -99,6 +122,7 @@ O banco guarda só as contas. O andamento do exercício (os cálculos feitos) fi
 ```
 index.html                      Vanessa e Karine: abertura, como fazer, linha do tempo,
                                 decisões, diferença total e diferença final
+ligue-os-pontos.html            o jogo Ligue os pontos
 frontend/
   css/styles.css                o visual da página (identidade Financial Experts) e o login
   img/                          logos, favicon e as duas (vanessa.png e karine.png, já
@@ -124,10 +148,22 @@ frontend/
   js/timeline.js                a linha do tempo das decisões
   js/result.js                  a diferença final
   js/app.js                     as duas e o balão, o botão de recomeçar, liga tudo
+  css/ligue.css                 o visual do jogo Ligue os pontos e do ranking
+  img/ligue/                    as fotos dos itens do jogo e os créditos (CREDITOS.md)
+  js/ligue.js                   o jogo: as ligações, os pontos, o recorde e o que fica
+                                guardado no navegador
+  js/ligue-board.js             o tabuleiro: as linhas, o arrasto, o toque e o ímã
+  js/ligue-fx.js                as faíscas, o confete, os sons e a vibração
+  js/ligue-ranking.js           o ranking da turma (a tabela game_scores)
+  js/ligue-app.js               liga o jogo: abertura, placar, dicas, o quadro do fim e
+                                os créditos das fotos
 backend/
   js/scenario.js                o período, o objetivo e as duas personagens
   js/decisions.js               as 4 decisões: textos, dados e contas, linha por linha
                                 como na planilha
+  js/ligue-etapas.js            o jogo: os conceitos, os itens, os textos e as regras
+                                dos pontos
+  js/ligue-creditos.js          os créditos das fotos do jogo
 ```
 
 Os ícones de todas as partes da tela se mexem quando o mouse passa, quando o aluno toca neles ou quando recebem o foco do teclado. No celular, só um toque de verdade anima: passar o dedo para rolar a página não mexe em nada. Quem pede menos movimento no sistema operacional não vê animação nenhuma (o número da diferença final já aparece pronto).
@@ -155,6 +191,10 @@ Os arquivos em `backend/js/` não tocam no DOM: são só dados. O `exercise.js`,
 | As regras (quando uma etapa abre e o que refazer apaga) | `blocked()`, `current()` e `redo()`, no `frontend/js/exercise.js` |
 | Os textos fixos da tela (títulos, legenda, perguntas de reflexão, rodapé) | `index.html` |
 | Cores, tamanhos e o visual | `frontend/css/styles.css` |
+| **Jogo:** os itens, os conceitos, o porquê e a dica de cada item | `backend/js/ligue-etapas.js` (com outra etapa na lista, o jogo passa a ter a faixa de etapas no alto e soma os pontos de cada uma) |
+| Quanto vale o acerto, a sequência, o erro e o tempo | `PONTOS`, no `backend/js/ligue-etapas.js` |
+| A foto de um item | `frontend/img/ligue/ativos-<item>.jpg` (quadrada, com o mesmo nome), e os créditos em `backend/js/ligue-creditos.js` e `frontend/img/ligue/CREDITOS.md` |
+| Quantos aparecem no ranking e de quanto em quanto tempo ele se atualiza | `TOP` e `POLL`, no `frontend/js/ligue-ranking.js` |
 | **Login:** o projeto Supabase | `frontend/js/config.js` |
 | Os textos da tela de entrar e as mensagens de erro | `markup()` e `friendlyError()`, no `frontend/js/auth.js` |
 
@@ -168,6 +208,8 @@ A cor de cada uma (rosa para a Vanessa, azul para a Karine) aparece no fundo do 
 
 - **O tema** claro ou escuro, no `localStorage`, com a mesma chave (`tema`) do Simulador de Renda e do Fluxo de Caixa: publicados no mesmo endereço, os sistemas lembram do mesmo tema. Quem nunca trocou o tema vê o claro, mesmo com o celular ou o computador no escuro.
 - **O exercício** da Vanessa e da Karine, na chave `equilibrista-calculos:` + o id da conta: o que o aluno digitou, as células certas e as etapas já conferidas. Recarregar a página não apaga nada (a tela volta na etapa em que o aluno parou), e **Recomeçar o exercício** apaga tudo.
+- **O jogo Ligue os pontos**, na chave `ligue-os-pontos:` + o id da conta: as ligações da partida, os erros, os pontos e o recorde. O recorde também vai pro banco, com o ranking, e volta quando o aluno entra em outro aparelho.
+- **O som do jogo** ligado ou desligado, na chave `ligue-som`.
 - **A sessão do login**, guardada pelo próprio Supabase.
 
 O que o aluno faz fica guardado só naquele navegador, mas separado por conta: num computador compartilhado, cada aluno que entra vê só o que ele fez (e quem sai volta pra tela de entrar). O exercício feito antes de existir o login (na chave antiga, `equilibrista-calculos`) passa pra primeira conta que entrar naquele navegador. Numa janela anônima (ou com o armazenamento bloqueado), tudo funciona igual, só não lembra depois de recarregar. Se os dados de `decisions.js` mudarem, uma célula guardada como certa que não bate mais com a conta nova volta a ficar em aberto.
