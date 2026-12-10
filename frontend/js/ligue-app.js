@@ -227,7 +227,7 @@ window.Session.ready(function (user) {
     }
     el("stage").classList.toggle("is-finished", s.finished);
     el("stage-tip").textContent = s.finished
-      ? "Etapa concluída! Toque num item para ver de novo o porquê da ligação, ou recomece para tentar mais pontos."
+      ? (single ? "Terminou!" : "Etapa concluída!") + " Toque num item para ver de novo o porquê da ligação, ou recomece para tentar mais pontos."
       : "Arraste a linha do item até o conceito, ou toque no item e depois no conceito.";
   }
 
@@ -407,7 +407,7 @@ window.Session.ready(function (user) {
     el("done-medal").innerHTML = Icons.tile("trofeu", "amber", "itile--lg");
     el("done-kicker").textContent = single ? "Atividade concluída"
       : "Etapa " + (idx + 1) + " de " + Catalog.list.length + " concluída";
-    el("done-title").textContent = s.errors === 0 ? "Perfeito!" : s.errors <= 2 ? "Mandou bem!" : "Etapa concluída!";
+    el("done-title").textContent = s.errors === 0 ? "Perfeito!" : s.errors <= 2 ? "Mandou bem!" : single ? "Você terminou!" : "Etapa concluída!";
     el("done-sub").textContent = s.errors === 0
       ? "Você ligou tudo de primeira, sem nenhum erro."
       : "Você terminou com " + s.errors + (s.errors === 1 ? " erro" : " erros") +
@@ -419,7 +419,7 @@ window.Session.ready(function (user) {
     if (res.prev != null) {
       rec.textContent = res.record
         ? "Novo recorde! O anterior era " + ptsText(res.prev) + "."
-        : "O seu recorde nesta etapa continua " + ptsText(res.prev) + ".";
+        : "O seu recorde" + (single ? "" : " nesta etapa") + " continua " + ptsText(res.prev) + ".";
     }
 
     el("done-tally").innerHTML =
