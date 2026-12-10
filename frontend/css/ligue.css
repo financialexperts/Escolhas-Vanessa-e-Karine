@@ -51,17 +51,17 @@
 .d-text--soft{fill:var(--line)}
 .d-concept{stroke-width:1.5}
 .d-concept--green{fill:var(--accent-soft);stroke:var(--accent-ink)}
-.d-concept--pink{fill:var(--pink-soft);stroke:var(--pink)}
+.d-concept--blue{fill:var(--blue-soft);stroke:var(--blue)}
 .d-cname{font-family:var(--ff-display);font-weight:700;font-size:15px}
 .d-cname--green{fill:var(--accent-ink)}
-.d-cname--pink{fill:var(--pink)}
+.d-cname--blue{fill:var(--blue)}
 .d-line{fill:none;stroke-width:3.5;stroke-linecap:round}
 .d-line--live{stroke:var(--violet)}
 .d-line--green{stroke:var(--accent-ink)}
-.d-line--pink{stroke:var(--pink)}
+.d-line--blue{stroke:var(--blue)}
 .d-dot{fill:var(--surface);stroke:var(--violet);stroke-width:2.5}
 .d-dot--green{stroke:var(--accent-ink)}
-.d-dot--pink{stroke:var(--pink)}
+.d-dot--blue{stroke:var(--blue)}
 .d-finger__ring{fill:color-mix(in srgb,var(--violet) 16%,transparent);stroke:var(--violet);stroke-width:1.5}
 .d-finger__dot{fill:var(--violet)}
 

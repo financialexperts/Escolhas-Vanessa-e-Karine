@@ -97,7 +97,10 @@
         return '<li class="lcell lcell--concept" style="--i:' + i + '">' +
           '<button class="lconcept tone-' + c.tone + '" type="button" data-concept="' + esc(c.key) + '">' +
             '<span class="ldot" aria-hidden="true"></span>' +
-            Icons.tile(c.icon, c.tone, "lconcept__ico") +
+            // com img (os retratos da Vanessa e da Karine), a foto no lugar do ícone
+            (c.img
+              ? '<span class="lconcept__face" aria-hidden="true"><img src="' + esc(c.img) + '" alt="" decoding="async" draggable="false"></span>'
+              : Icons.tile(c.icon, c.tone, "lconcept__ico")) +
             '<span class="lconcept__body"><span class="lconcept__name">' + esc(c.name) + "</span>" +
               '<span class="lconcept__text">' + esc(c.text) + "</span></span>" +
             '<span class="lconcept__count" aria-hidden="true">0</span>' +
@@ -139,7 +142,10 @@
       // as fotos carregam depois: quando chegam, a medida pode mudar
       Array.prototype.forEach.call(root.querySelectorAll("img"), function (img) {
         if (!img.complete) img.addEventListener("load", queueLayout, { once: true });
-        img.addEventListener("error", function () { img.closest(".litem__img").classList.add("is-broken"); }, { once: true });
+        img.addEventListener("error", function () {
+          var box = img.closest(".litem__img");
+          if (box) box.classList.add("is-broken");
+        }, { once: true });
       });
 
       if (ro) {
