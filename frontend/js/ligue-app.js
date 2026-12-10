@@ -426,7 +426,9 @@ window.Session.ready(function (user) {
       tallyRow("Acertos", hits + " × " + P.acerto, "+" + fmt(s.tally.hits)) +
       tallyRow("Sequência", "a maior foi de " + r.streak, "+" + fmt(s.tally.combo)) +
       tallyRow("Tempo", r.secs + " s", "+" + fmt(s.tally.time)) +
-      (s.errors ? tallyRow("Erros", String(s.errors), "−" + fmt(s.tally.penalty), "is-minus") : "") +
+      // erro antes de ter ponto não tira nada: aparece 0, sem o sinal
+      (s.errors ? tallyRow("Erros", String(s.errors), s.tally.penalty ? "−" + fmt(s.tally.penalty) : "0",
+        s.tally.penalty ? "is-minus" : "") : "") +
       tallyRow("Total", "", fmt(r.points), "is-total");
 
     // o troféu de todas as etapas (com uma só, não faz sentido)
