@@ -2,12 +2,11 @@
   "use strict";
 
   // A tela de entrar / criar conta / esqueci a senha, trazida do Fluxo de
-  // Caixa, com as mesmas contas (o mesmo projeto Supabase). As duas páginas
-  // do sistema usam esta mesma tela: ela é montada aqui dentro do
-  // #view-auth, e o session.js decide quando ela aparece.
+  // Caixa, com as mesmas contas (o mesmo projeto Supabase). Ela é montada
+  // aqui dentro do #view-auth, e o session.js decide quando ela aparece.
   //
   // As abas "Entrar" e "Criar conta" usam as classes .authtabs/.authtab
-  // (no Fluxo de Caixa são .tabs/.tab): aqui .tabs já são as abas do topo.
+  // (no Fluxo de Caixa são .tabs/.tab), como na Teoria das caixas.
 
   var panes = ["login", "signup", "forgot", "newpass"];
 
@@ -30,9 +29,9 @@
   function markup() {
     return '<div class="auth__intro">' +
         '<p class="card__kicker intro__tag">Educação financeira</p>' +
-        "<h1>Entre para fazer as atividades.</h1>" +
-        "<p>Com a sua conta, você faz os cálculos das escolhas da Vanessa e da Karine e joga o Seu dinheiro no tempo. " +
-          "O seu progresso fica guardado e o seu nome aparece no ranking do jogo.</p>" +
+        "<h1>Entre para fazer a atividade.</h1>" +
+        "<p>Com a sua conta, você faz os cálculos das escolhas da Vanessa e da Karine, " +
+          "e o seu progresso fica guardado.</p>" +
       "</div>" +
 
       '<div class="card auth__card">' +

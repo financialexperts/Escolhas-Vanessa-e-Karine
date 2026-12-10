@@ -36,9 +36,8 @@
   /* o fundo laranja das células de dados da planilha */
   --data:color-mix(in srgb,var(--warm) 14%,var(--surface));
   --radius:16px;
-  /* a linha da barra do topo e a altura dela inteira: no celular, as abas
-     descem pra uma segunda linha e a barra fica mais alta. O que gruda
-     embaixo dela (medidores, cartões) desconta o --header-h */
+  /* a altura da barra do topo. O que gruda embaixo dela (medidores,
+     cartões) desconta o --header-h */
   --topbar-h:60px;
   --header-h:var(--topbar-h);
   --shadow-sm:0 1px 2px rgba(39,34,89,.06);
@@ -55,6 +54,7 @@
   --badge-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23151238' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.5l3 3L12.5 5'/%3E%3C/svg%3E");
 }
 [data-theme="dark"]{
+  color-scheme:dark;
   --bg:#0F0C29;
   --bg-grid:rgba(60,239,162,.05);
   --surface:#1D1A43;
@@ -114,9 +114,8 @@ button{font:inherit;color:inherit}
 /* um valor ("R$ 1.800,00", "20 trocas") nunca quebra no meio */
 .nw{white-space:nowrap}
 
-/* a largura da página: o jogo (game.css) muda o --wrap pra ocupar mais do
-   computador */
-.wrap{max-width:var(--wrap,1080px);margin:0 auto;padding:0 20px}
+/* a largura da página */
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 
 /* ---------- Liquid glass ---------- */
 .glass{
@@ -158,15 +157,11 @@ button{font:inherit;color:inherit}
 [data-theme="dark"] .brand__logo--light{display:none}
 .brand__sep{width:1px;height:22px;background:var(--line-strong);flex:none}
 
-/* As abas do sistema, uma por atividade: a da página aberta fica em
-   destaque, como um botão pressionado. */
-.tabs{display:flex;gap:2px;min-width:0;margin-right:auto;padding:3px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--surface-2) 80%,transparent)}
-.tabs__link{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;padding:6px 12px;border-radius:9px;font-family:var(--ff-display);font-weight:600;font-size:14px;letter-spacing:-.01em;line-height:1.2;color:var(--muted);text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,box-shadow .15s}
-.tabs__link .ico{width:16px;height:16px}
-.tabs__text{overflow:hidden;text-overflow:ellipsis}
-@media (hover:hover){.tabs__link:not([aria-current]):hover{color:var(--ink);background:color-mix(in srgb,var(--surface) 60%,transparent)}}
-.tabs__link[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm),inset 0 0 0 1px var(--line)}
-.tabs__link[aria-current="page"] .ico{color:var(--accent-ink)}
+/* o nome da atividade, ao lado do logo (no lugar das abas: aqui a
+   atividade é uma só, como no 3 Passos) */
+.topbar__title{display:flex;align-items:center;gap:8px;min-width:0;margin-right:auto;font-family:var(--ff-display);font-weight:600;font-size:15px;letter-spacing:-.01em;line-height:1.2;color:var(--ink);white-space:nowrap}
+.topbar__title .ico{flex:none;width:17px;height:17px;color:var(--accent-ink)}
+.topbar__text{overflow:hidden;text-overflow:ellipsis}
 
 /* quem entrou e o botão de sair */
 .userbox{display:flex;align-items:center;gap:10px;flex:none;min-width:0;margin-right:2px}
@@ -176,8 +171,8 @@ button{font:inherit;color:inherit}
 /* ---------- Login (o mesmo do Fluxo de Caixa) ---------- */
 /* Carregando, o aviso de quando o login não funciona e a tela de entrar /
    criar conta / esqueci a senha. As abas de entrar e criar conta são
-   .authtabs/.authtab (no Fluxo de Caixa, .tabs/.tab: aqui .tabs são as abas
-   do topo). */
+   .authtabs/.authtab (no Fluxo de Caixa, .tabs/.tab), como na Teoria das
+   caixas. */
 .loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:120px 0;color:var(--muted);font-size:14px}
 .spinner{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent-ink);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -317,23 +312,6 @@ button{font:inherit;color:inherit}
 .fx.is-poked .ico--lampada .ico-rays{animation:ico-pulse .45s ease 2}
 .fx.is-poked .ico--refazer{animation:ico-slide-l .7s ease-in-out}
 .fx.is-poked .ico--avancar{animation:ico-slide-r .7s ease-in-out}
-/* os do jogo "Seu dinheiro no tempo" */
-.fx.is-poked .ico--ampulheta{animation:ico-spin .9s cubic-bezier(.45,0,.2,1)}
-.fx.is-poked .ico--presente .ico-bow{animation:ico-hop .6s ease}
-.fx.is-poked .ico--cookie{animation:ico-wiggle .6s ease}
-.fx.is-poked .ico--carteira .ico-coin{animation:ico-drop .8s ease}
-.fx.is-poked .ico--sacola .ico-bag{animation:ico-shake .5s ease}
-.fx.is-poked .ico--trofeu{animation:ico-hop .6s ease}
-.fx.is-poked .ico--capelo .ico-cap{animation:ico-hop .6s ease}
-.fx.is-poked .ico--coracao .ico-heart{animation:ico-pulse .45s ease 2}
-.fx.is-poked .ico--cartao .ico-card{animation:ico-slide-r .7s ease-in-out}
-.fx.is-poked .ico--dados .ico-die{animation:ico-spin .7s cubic-bezier(.45,0,.2,1)}
-.fx.is-poked .ico--gaveta .ico-knob{animation:ico-slide-r .7s ease-in-out}
-.fx.is-poked .ico--tenis{animation:ico-hop .6s ease}
-.fx.is-poked .ico--maleta{animation:ico-wiggle .6s ease}
-.fx.is-poked .ico--notebook{animation:ico-hop .6s ease}
-.fx.is-poked .ico--alerta .ico-mark{animation:ico-pulse .45s ease 2}
-.ico .ico-chips,.ico .ico-pips{stroke-width:2.6}
 
 /* ---------- Botões ---------- */
 .actions{display:flex;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
@@ -782,15 +760,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding:22px 0 40px;font
 /* Celular: as duas e o balão menores; a linha do tempo põe o nome em cima
    da barra */
 @media (max-width:720px){
-  /* a barra do topo em duas linhas: o logo e o tema em cima (10 + 36px) e
-     as abas embaixo, meio a meio (10 + 40 + 8px) */
-  :root{--header-h:104px}
   .wrap{padding:0 16px}
-  .topbar__in{flex-wrap:wrap;gap:10px 8px;min-height:0;padding-top:10px;padding-bottom:8px}
-  .brand{margin-right:auto}
-  .brand__sep{display:none}
-  .tabs{order:3;flex:1 0 100%;height:40px;margin-right:0}
-  .tabs__link{flex:1 1 0;padding:0 8px;font-size:13.5px}
   .auth{padding:28px 0 32px}
   .auth__intro h1{max-width:none}
   .card__body{padding:18px 18px 20px}
@@ -840,6 +810,10 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding:22px 0 40px;font
 }
 
 @media (max-width:560px){
+  /* na barra do topo, o logo, o sair e o tema (o nome da atividade já é o
+     título da página) */
+  .brand{margin-right:auto}
+  .brand__sep,.topbar__title{display:none}
   /* meia tela pra cada medidor: o rótulo fica com uma palavra só */
   .meter{padding:10px}
   .meter__label{gap:5px;font-size:10px;letter-spacing:.07em}
@@ -877,13 +851,6 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding:22px 0 40px;font
    meio, em pé na linha, e o balão vem embaixo, na largura toda, com a ponta
    virada pra quem está falando. --pw é a largura de cada uma e --po o quanto
    uma passa por trás da outra; a ponta do balão sai dos dois. */
-/* celular estreito: as abas sem o ícone, pra "Seu dinheiro no tempo" caber
-   inteiro na metade dele */
-@media (max-width:440px){
-  .tabs__link [data-icon]{display:none}
-  .tabs__link{font-size:13px}
-}
-
 @media (max-width:480px){
   .intro__duo{--pw:124px;--po:14px;flex-direction:column;align-items:stretch;gap:14px;padding:0;clip-path:none}
   .intro__duo::after{display:none}
@@ -898,8 +865,6 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding:22px 0 40px;font
   .intro__text{padding-top:16px}
 }
 @media (max-width:380px){
-  /* as abas do tamanho do nome, pra "Seu dinheiro no tempo" caber inteiro */
-  .tabs__link{flex:1 1 auto;padding:0 6px;font-size:12.5px}
   .card__body{padding:16px}
   .meter__label{font-size:9.5px;letter-spacing:.05em}
   .meter__nums{font-size:11.5px;white-space:normal}

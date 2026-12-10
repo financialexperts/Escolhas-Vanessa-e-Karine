@@ -1,11 +1,11 @@
 (function (global) {
   "use strict";
 
-  // O login das duas páginas, como o roteamento por sessão do Fluxo de
-  // Caixa (e com as mesmas contas). Enquanto ninguém entrou, a página mostra
-  // a tela de login (auth.js) no lugar da atividade. Quando alguém entra, a
-  // atividade aparece e o app.js / game-app.js começam, pelo ready(), já
-  // sabendo quem é (o que fica guardado no navegador é separado por conta).
+  // O login, como o roteamento por sessão do Fluxo de Caixa (e com as
+  // mesmas contas). Enquanto ninguém entrou, a página mostra a tela de login
+  // (auth.js) no lugar da atividade. Quando alguém entra, a atividade aparece
+  // e o app.js começa, pelo ready(), já sabendo quem é (o que fica guardado
+  // no navegador é separado por conta).
   //
   // As telas: #view-loading (esperando o Supabase dizer se tem sessão),
   // #view-setup (o login não tem como funcionar: aviso), #view-auth (entrar
@@ -24,15 +24,15 @@
   }
 
   /* ============ quem está esperando o login ============ */
-  // O app.js e o game-app.js pedem pra começar pelo ready(fn): fn roda uma
-  // vez só, com o usuário, quando alguém entra (ou na hora, se já entrou).
+  // O app.js pede pra começar pelo ready(fn): fn roda uma vez só, com o
+  // usuário, quando alguém entra (ou na hora, se já entrou).
   var waiting = [];
   var user = null;
 
   // O nome que a pessoa cadastrou no login (o "Nome completo" do Criar
   // conta). Vem dos dados do login ou, numa conta antiga sem ele, do perfil
   // (tabela profiles, a mesma do Fluxo de Caixa). Sem nome nenhum, fica o
-  // começo do e-mail. É o nome do topo, do placar e do ranking do jogo.
+  // começo do e-mail. É o nome do topo.
   var fullName = "";
 
   function ready(fn) {
@@ -41,11 +41,6 @@
   }
 
   function getFullName() { return fullName; }
-
-  // o primeiro nome, pro título do placar ("O seu placar, Ana")
-  function firstName() {
-    return fullName ? fullName.split(/\s+/)[0] : "";
-  }
 
   /* ============ o aviso de quando o login não funciona ============ */
   function showSetup(title, text) {
@@ -60,13 +55,13 @@
   if (!DB.isConfigured) {
     showSetup("Falta ligar o Supabase",
       "O login precisa do projeto Supabase. Abra <code>frontend/js/config.js</code> e cole a URL e a chave pública do projeto.");
-    global.Session = { ready: ready, fullName: getFullName, firstName: firstName, finishRecovery: function () {} };
+    global.Session = { ready: ready, fullName: getFullName, finishRecovery: function () {} };
     return;
   }
   if (DB.libMissing) {
     showSetup("Não deu para carregar o login",
       "Confira a sua conexão com a internet e recarregue a página.");
-    global.Session = { ready: ready, fullName: getFullName, firstName: firstName, finishRecovery: function () {} };
+    global.Session = { ready: ready, fullName: getFullName, finishRecovery: function () {} };
     return;
   }
 
@@ -158,7 +153,6 @@
   global.Session = {
     ready: ready,
     fullName: getFullName,
-    firstName: firstName,
     finishRecovery: function () { recovering = false; refresh(); }
   };
 })(window);

@@ -1,15 +1,14 @@
 (function () {
   "use strict";
 
-  // O que as duas páginas do sistema têm em comum: o tema claro/escuro, o
-  // brilho do vidro que segue o ponteiro e os ícones animados. Vem antes do
-  // app.js (Vanessa e Karine) e do game-app.js (Seu dinheiro no tempo).
+  // O tema claro/escuro, o brilho do vidro que segue o ponteiro e os ícones
+  // animados. Vem antes do app.js.
 
   function el(id) { return document.getElementById(id); }
 
   /* ============ tema ============ */
-  // A chave "tema" é a mesma nas duas páginas (e no Simulador de Renda):
-  // trocar o tema numa troca em todas.
+  // A chave "tema" é a mesma do Simulador de Renda e dos outros sistemas:
+  // trocar o tema num troca em todos.
   var root = document.documentElement;
   var metaTheme = el("meta-theme-color");
   function syncThemeColor() {
@@ -18,10 +17,10 @@
   }
   var stored = null;
   try { stored = localStorage.getItem("tema"); } catch (err) { stored = null; }
+  // sem tema escolhido, fica o claro (o data-theme do <html>), mesmo com o
+  // sistema operacional no escuro
   if (stored === "dark" || stored === "light") {
     root.setAttribute("data-theme", stored);
-  } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    root.setAttribute("data-theme", "dark");
   }
   syncThemeColor();
   el("tema").addEventListener("click", function () {
