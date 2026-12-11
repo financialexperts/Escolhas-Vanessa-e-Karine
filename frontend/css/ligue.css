@@ -520,6 +520,8 @@
   .litem.is-selected{transform:translateX(3px)}
 
   .lstage__foot{flex-direction:column;align-items:stretch}
+  /* em coluna, a base de 260px da dica viraria altura (um buraco embaixo dela) */
+  .lstage__tip{flex:none}
   .lstage__foot .btn{width:100%}
 
   .lcoach{bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:10px 8px 10px 12px;border-radius:16px}

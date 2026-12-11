@@ -275,11 +275,15 @@
       });
     }
 
-    function restartAnim(el, cls) {
+    // ms: tira a classe depois desse tempo (o vermelho do erro não pode
+    // ficar no item depois que ele treme, nem depois que ele é ligado certo)
+    function restartAnim(el, cls, ms) {
       if (!el) return;
+      clearTimeout(el["_t_" + cls]);
       el.classList.remove(cls);
       void el.offsetWidth;
       el.classList.add(cls);
+      if (ms) el["_t_" + cls] = setTimeout(function () { el.classList.remove(cls); }, ms);
     }
 
     /* ============ marcar com um toque ============ */
@@ -498,8 +502,8 @@
 
     function wrong(d, conceptKey, res) {
       live.g.classList.add("is-wrong");
-      restartAnim(itemBtn(d.item), "is-shake");
-      restartAnim(conceptBtn(conceptKey), "is-nope");
+      restartAnim(itemBtn(d.item), "is-shake", 900);
+      restartAnim(conceptBtn(conceptKey), "is-nope", 900);
       d.mode = "wrong";
       d.t0 = performance.now();
       startTick();

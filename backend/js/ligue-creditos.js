@@ -1,161 +1,89 @@
 // Os créditos das fotos do "Ligue os pontos" (frontend/img/ligue/).
-// Gerado junto com as fotos: cada uma veio do Openverse, com licença livre.
+// Gerado junto com as fotos: cada uma veio do Wikimedia Commons ou do Openverse, com licença livre.
 // A chave é o nome do arquivo sem o .jpg (etapa-item).
 window.LigueCreditos = {
   "ativos-imovel-alugar": {
-    "titulo": "For Rent sign in Turner",
-    "autor": "better_renting",
-    "autorUrl": "https://www.flickr.com/photos/154737336@N03",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/154737336@N03/28316382247",
-    "origem": "flickr"
+    "titulo": "Aluga-se De 80 a 400m² Direto com Proprietário",
+    "autor": "OboeBlanket",
+    "autorUrl": "https://commons.wikimedia.org/wiki/User:OboeBlanket",
+    "licenca": "CC0 1.0 (domínio público)",
+    "licencaUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Aluga-se_De_80_a_400m%C2%B2_Direto_com_Propriet%C3%A1rio.jpg",
+    "origem": "wikimedia"
   },
   "ativos-acoes": {
-    "titulo": "Stock Market",
-    "autor": "cafecredit",
-    "autorUrl": "https://www.flickr.com/photos/143215168@N08",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/143215168@N08/27857542046",
-    "origem": "flickr"
-  },
-  "ativos-carro-trabalho": {
-    "titulo": "Taxi Driver",
-    "autor": "pennuja",
-    "autorUrl": "https://www.flickr.com/photos/22749993@N08",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/22749993@N08/9263404934",
-    "origem": "flickr"
-  },
-  "ativos-computador-empresa": {
-    "titulo": "Office Computing",
-    "autor": "Steve Parker",
-    "autorUrl": "https://www.flickr.com/photos/56553246@N00",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/56553246@N00/2470468234",
-    "origem": "flickr"
-  },
-  "ativos-imovel-morar": {
-    "titulo": "Starr Family Home, Marshall, Texas",
-    "autor": "TexasExplorer98",
-    "autorUrl": "https://www.flickr.com/photos/76792851@N07",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/76792851@N07/7190040914",
-    "origem": "flickr"
-  },
-  "ativos-celular-pessoal": {
-    "titulo": "Mom using smartphone at Caribou Coffee",
-    "autor": "m01229",
-    "autorUrl": "https://www.flickr.com/photos/39908901@N06",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/39908901@N06/12398279014",
-    "origem": "flickr"
-  },
-  "ativos-eletrodomesticos": {
-    "titulo": "Sands Apartments - Kitchen Appliances",
-    "autor": "arjunkamloops",
-    "autorUrl": "https://www.flickr.com/photos/41894178767@N01",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/41894178767@N01/5414637456",
-    "origem": "flickr"
-  },
-  "valor-celular-novo": {
-    "titulo": "new Smartphone",
-    "autor": "mkniebes",
-    "autorUrl": "https://www.flickr.com/photos/76696276@N00",
+    "titulo": "Stockmarket Charts",
+    "autor": "Negative Space",
+    "autorUrl": "https://stocksnap.io/author/4440",
     "licenca": "CC0 1.0 (domínio público)",
     "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "fonte": "https://www.flickr.com/photos/76696276@N00/40047868512",
-    "origem": "flickr"
-  },
-  "valor-tv-60": {
-    "titulo": "My Living Room",
-    "autor": "rafael-castillo",
-    "autorUrl": "https://www.flickr.com/photos/7972895@N02",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/7972895@N02/4707999478",
-    "origem": "flickr"
-  },
-  "valor-carro-sonhos": {
-    "titulo": "Luxury Car",
-    "autor": "Burst",
-    "autorUrl": "https://burst.shopify.com",
-    "licenca": "CC0 1.0 (domínio público)",
-    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "fonte": "https://stocksnap.io/photo/luxury-car-KADJ2NKMYQ",
+    "fonte": "https://stocksnap.io/photo/stockmarket-charts-G3YOGRBLF3",
     "origem": "stocksnap"
   },
-  "valor-apto-alugado": {
-    "titulo": "Apartment Building",
-    "autor": "Jason Pratt",
-    "autorUrl": "https://www.flickr.com/photos/84108876@N00",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/84108876@N00/721626479",
-    "origem": "flickr"
+  "ativos-carro-trabalho": {
+    "titulo": "Nissan Leaf Taxi Aerop Santos Dumond Rio de Janeiro 06 2014",
+    "autor": "Mariordo (Mario Roberto Duran Ortiz)",
+    "autorUrl": "https://commons.wikimedia.org/wiki/User:Mariordo",
+    "licenca": "CC BY-SA 3.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Nissan_Leaf_Taxi_Aerop_Santos_Dumond_Rio_de_Janeiro_06_2014.jpg",
+    "origem": "wikimedia"
   },
-  "valor-apto-reformado": {
-    "titulo": "auguste perret, architect: 25 bis rue franklin apartment building, paris 1903-1904",
-    "autor": "seier+seier",
-    "autorUrl": "https://www.flickr.com/photos/94852245@N00",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/94852245@N00/6941331593",
-    "origem": "flickr"
-  },
-  "valor-startup": {
-    "titulo": "NYC Startup Office",
-    "autor": "Paintzen",
-    "autorUrl": "https://www.flickr.com/photos/147489968@N06",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/147489968@N06/29300369694",
-    "origem": "flickr"
-  },
-  "quem-celular-novo": {
-    "titulo": "new Smartphone",
-    "autor": "mkniebes",
-    "autorUrl": "https://www.flickr.com/photos/76696276@N00",
+  "ativos-computador-empresa": {
+    "titulo": "Writing Papers",
+    "autor": "Helloquence",
+    "autorUrl": "https://helloquence.com",
     "licenca": "CC0 1.0 (domínio público)",
     "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "fonte": "https://www.flickr.com/photos/76696276@N00/26206972938",
-    "origem": "flickr"
+    "fonte": "https://stocksnap.io/photo/writing-papers-Y01VDYAX63",
+    "origem": "stocksnap"
   },
-  "quem-celular-simples": {
-    "titulo": "Sony Ericsson k700i Mobile Phone",
-    "autor": "The Roaming Picture Taker",
-    "autorUrl": "https://www.flickr.com/photos/7159257@N04",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/7159257@N04/6211561004",
-    "origem": "flickr"
+  "ativos-imovel-morar": {
+    "titulo": "Free suburban family house photo",
+    "autor": "",
+    "autorUrl": "",
+    "licenca": "CC0 1.0 (domínio público)",
+    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fonte": "https://www.rawpixel.com/image/5914459/photo-image-public-domain-house-family",
+    "origem": "rawpixel"
   },
-  "quem-tv-60": {
-    "titulo": "P6190014-Another shot of our living room",
-    "autor": "Gail Frederick",
-    "autorUrl": "https://www.flickr.com/photos/71365354@N00",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/71365354@N00/173587802",
-    "origem": "flickr"
+  "ativos-celular-pessoal": {
+    "titulo": "Black smartphone in hand (Unsplash)",
+    "autor": "Dennis Cortés cortes",
+    "autorUrl": "https://unsplash.com/@cortes",
+    "licenca": "CC0 1.0 (domínio público)",
+    "licencaUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Black_smartphone_in_hand_(Unsplash).jpg",
+    "origem": "wikimedia"
   },
-  "quem-tv-32": {
-    "titulo": "13A2 living room ~ west {notes}",
-    "autor": "striatic",
-    "autorUrl": "https://www.flickr.com/photos/34427466731@N01",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/34427466731@N01/61534888",
-    "origem": "flickr"
+  "ativos-eletrodomesticos": {
+    "titulo": "Askemo home appliances",
+    "autor": "أسكيمو",
+    "autorUrl": "https://commons.wikimedia.org/w/index.php?title=User:%D8%A3%D8%B3%D9%83%D9%8A%D9%85%D9%88&amp;action=edit&amp;redlink=1",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Askemo_home_appliances.jpg",
+    "origem": "wikimedia"
   },
-  "quem-carro-sonhos": {
+  "ativos-moto-entregas": {
+    "titulo": "Yamaha YBR125 food delivery motorcycle in Costa Rica",
+    "autor": "UnclePulltab",
+    "autorUrl": "https://commons.wikimedia.org/w/index.php?title=User:UnclePulltab&amp;action=edit&amp;redlink=1",
+    "licenca": "CC0 1.0 (domínio público)",
+    "licencaUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Yamaha_YBR125_food_delivery_motorcycle_in_Costa_Rica.jpg",
+    "origem": "wikimedia"
+  },
+  "ativos-maquina-costura": {
+    "titulo": "Sewing Machine",
+    "autor": "EVG Photos",
+    "autorUrl": "https://evgphotos.com",
+    "licenca": "CC0 1.0 (domínio público)",
+    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fonte": "https://stocksnap.io/photo/sewing-machine-7ULBJPUFYB",
+    "origem": "stocksnap"
+  },
+  "ativos-carro-passeio": {
     "titulo": "Japanese Luxury car.",
     "autor": "MIKI Yoshihito. (#mikiyoshihito)",
     "autorUrl": "https://www.flickr.com/photos/7940758@N07",
@@ -164,85 +92,22 @@ window.LigueCreditos = {
     "fonte": "https://www.flickr.com/photos/7940758@N07/13652382414",
     "origem": "flickr"
   },
-  "quem-apto-alugar": {
-    "titulo": "Renting Sign - 'NYC Things'",
-    "autor": "Fabio Sola Penna",
-    "autorUrl": "https://www.flickr.com/photos/21929919@N00",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/21929919@N00/8491613789",
-    "origem": "flickr"
+  "ativos-tv-sala": {
+    "titulo": "Free close television image",
+    "autor": "",
+    "autorUrl": "",
+    "licenca": "CC0 1.0 (domínio público)",
+    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fonte": "https://www.rawpixel.com/image/5917364/photo-image-public-domain-free",
+    "origem": "rawpixel"
   },
-  "quem-apto-reformar": {
-    "titulo": "Apartment Renovation",
-    "autor": "Studio Sarah Lou",
-    "autorUrl": "https://www.flickr.com/photos/86665756@N00",
+  "ativos-videogame": {
+    "titulo": "Hands holding video game controller (50811892858)",
+    "autor": "Vu Hoang",
+    "autorUrl": "https://www.flickr.com/people/187794252@N03",
     "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/86665756@N00/4040445684",
-    "origem": "flickr"
-  },
-  "quem-startup-banco": {
-    "titulo": "Modern Startup Office Space",
-    "autor": "Paintzen",
-    "autorUrl": "https://www.flickr.com/photos/147489968@N06",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/147489968@N06/29300360824",
-    "origem": "flickr"
-  },
-  "renda-apto-alugado": {
-    "titulo": "For rent sign",
-    "autor": "Charleston's TheDigitel",
-    "autorUrl": "https://www.flickr.com/photos/29456235@N04",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/29456235@N04/5396894948",
-    "origem": "flickr"
-  },
-  "renda-sala-comercial": {
-    "titulo": "Store for Lease",
-    "autor": "pat00139",
-    "autorUrl": "https://www.flickr.com/photos/59836631@N06",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/59836631@N06/17341029660",
-    "origem": "flickr"
-  },
-  "renda-startup": {
-    "titulo": "Flat Iron Startup Office",
-    "autor": "Paintzen",
-    "autorUrl": "https://www.flickr.com/photos/147489968@N06",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/147489968@N06/29927672875",
-    "origem": "flickr"
-  },
-  "renda-acoes-bolsa": {
-    "titulo": "Stock Exchange in Sydney",
-    "autor": "Christian Haugen",
-    "autorUrl": "https://www.flickr.com/photos/34073237@N04",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/34073237@N04/3505527013",
-    "origem": "flickr"
-  },
-  "renda-aplicacao-banco": {
-    "titulo": "TD Bank Branch",
-    "autor": "LancerE",
-    "autorUrl": "https://www.flickr.com/photos/34132829@N07",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/34132829@N07/3857272076",
-    "origem": "flickr"
-  },
-  "renda-poupanca": {
-    "titulo": "Contando Dinheiro",
-    "autor": "Jeff Belmonte",
-    "autorUrl": "https://www.flickr.com/photos/72236935@N00",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "fonte": "https://www.flickr.com/photos/72236935@N00/8228640",
-    "origem": "flickr"
+    "licencaUrl": "https://creativecommons.org/licenses/by/2.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Hands_holding_video_game_controller_(50811892858).jpg",
+    "origem": "wikimedia"
   }
 };
