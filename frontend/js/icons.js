@@ -59,7 +59,13 @@
     estrela: '<path class="ico-star" d="M12 3.3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.7l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>',
     trofeu: '<path d="M7.5 3.5h9V9a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.5H5.2a2.6 2.6 0 0 0 2.9 3.8M16.5 5.5h2.3a2.6 2.6 0 0 1-2.9 3.8"/><path d="M12 13.5V17M8.5 20.5h7M9.8 17h4.4l.6 3.5H9.2z"/>',
     som: '<path d="M4 9.3h3.4L12 5.2v13.6l-4.6-4.1H4z"/><path class="ico-waves" d="M15.6 9a4.2 4.2 0 0 1 0 6M18.2 6.4a7.8 7.8 0 0 1 0 11.2"/>',
-    mudo: '<path d="M4 9.3h3.4L12 5.2v13.6l-4.6-4.1H4z"/><path class="ico-x" d="M16 9.5l5 5M21 9.5l-5 5"/>'
+    mudo: '<path d="M4 9.3h3.4L12 5.2v13.6l-4.6-4.1H4z"/><path class="ico-x" d="M16 9.5l5 5M21 9.5l-5 5"/>',
+
+    // a cruzadinha: a aba, o relógio, a pausa e a tecla de apagar
+    grade: '<rect class="ico-sq1" x="9" y="2.5" width="6" height="6" rx="1.2"/><rect x="3" y="9" width="6" height="6" rx="1.2"/><rect class="ico-sq2" x="9" y="9" width="6" height="6" rx="1.2"/><rect x="15" y="9" width="6" height="6" rx="1.2"/><rect class="ico-sq3" x="9" y="15.5" width="6" height="6" rx="1.2"/>',
+    cronometro: '<circle cx="12" cy="13.5" r="7.5"/><path d="M10 2.5h4M12 2.5V6M18.4 6.6l1.3-1.3"/><path class="ico-hands" d="M12 13.5V9.5"/>',
+    pausa: '<rect x="6.5" y="5" width="3.8" height="14" rx="1.3"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.3"/>',
+    apagar: '<path d="M9 5.5h10.5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-6.2-6.5z"/><path class="ico-x" d="M12.3 9.3l5.4 5.4M17.7 9.3l-5.4 5.4"/>'
   };
 
   // o quadrinho de cada decisão tem a mesma cor: a cor de cada personagem

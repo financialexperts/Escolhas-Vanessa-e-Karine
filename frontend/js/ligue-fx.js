@@ -200,6 +200,15 @@
       tone(1319, 0.38, 0.5, "triangle", 0.07);
     } else if (kind === "estrela") {
       tone(1047, 0, 0.18, "sine", 0.07, 1568);
+    } else if (kind === "tecla") {
+      // a cruzadinha: cada letra, um toque curtinho
+      tone(880 + Math.random() * 120, 0, 0.05, "sine", 0.025);
+    } else if (kind === "palavra") {
+      // a cruzadinha: a palavra certa sobe em três notas
+      [659, 880, 1175].forEach(function (f, i) { tone(f, i * 0.06, 0.2, "triangle", 0.085); });
+    } else if (kind === "dica") {
+      tone(1319, 0, 0.12, "sine", 0.06, 1760);
+      tone(1760, 0.08, 0.2, "sine", 0.045);
     }
   }
 
