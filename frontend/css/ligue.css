@@ -413,6 +413,8 @@
 /* o nome comprido é cortado com "…", mas o "você" fica sempre à vista */
 .rrank__who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rrank__me{flex:none;font-family:var(--ff-mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--k)}
+/* o detalhe embaixo do nome (na Cruzadinha, o tempo) */
+.rrank__detail{font-family:var(--ff-mono);font-size:11px;font-weight:500;color:var(--muted);white-space:nowrap}
 .rrank__pts{font-family:var(--ff-mono);font-size:15px;font-weight:600;color:var(--k)}
 .rrank__gap{padding:0 14px;line-height:1;color:var(--muted)}
 

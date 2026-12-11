@@ -4,8 +4,8 @@
   var Format = global.Format;
   var Icons = global.Icons;
 
-  // O ranking do "Ligue os pontos": quem fez mais pontos, entre todo mundo
-  // que já terminou o jogo. Os resultados ficam no Supabase do login, na
+  // O ranking dos jogos ("Ligue os pontos" e a Cruzadinha): quem fez mais
+  // pontos, entre todo mundo que já terminou o jogo. Os resultados ficam no Supabase do login, na
   // tabela game_scores, a mesma do "Qual é a caixa?" (Teoria das caixas):
   // uma linha por aluno e por jogo, com o nome que ele cadastrou no login e
   // o placar. A coluna game separa os jogos: aqui é "ligue-os-pontos".

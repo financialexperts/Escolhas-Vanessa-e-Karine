@@ -1,9 +1,10 @@
 # Equilibrista de Escolhas – Vanessa e Karine
 
-Uma atividade e um jogo, com um login na frente:
+Uma atividade e dois jogos, com um login na frente:
 
 - **Vanessa e Karine** (`index.html`): o exercício em que o próprio aluno faz os cálculos da planilha "Escolhas Karine e Vanessa - PROFESSOR". São as 4 decisões que a Vanessa e a Karine tomaram ao longo de 40 anos. Em cada uma, ele usa os dados da história para preencher as contas, confere as respostas e, no fim, calcula a diferença total entre as duas (R$ 2.054.300,00). As 4 decisões e a diferença total são 5 etapas, feitas uma de cada vez: a próxima só abre quando todos os cálculos da etapa estão certos.
 - **Ligue os pontos** (`ligue-os-pontos.html`): um jogo de ligar, da mesma aula. O aluno puxa uma linha de cada item (com a foto) até o conceito certo, **ativo** ou **passivo**. São 12 itens, 6 de cada lado. Cada acerto vale pontos, e o melhor resultado de cada aluno entra no ranking da turma. Veja [O jogo Ligue os pontos](#o-jogo-ligue-os-pontos).
+- **Cruzadinha** (`cruzadinha.html`): as 16 palavras da aula (patrimônio, receita, juros, dividendo, ativo, passivo, valorização, desvalorização, aluguel, saldo, gasto, investimento, planejamento, empregado, dono e autônomo) numa cruzadinha só, contra o relógio. Quanto mais rápido o aluno termina, mais pontos, e o melhor resultado entra no ranking da turma. Veja [A Cruzadinha](#a-cruzadinha).
 - **O login** é o mesmo do Fluxo de Caixa, com o mesmo banco (Supabase): quem já tem conta lá entra aqui com o mesmo e-mail e a mesma senha. Veja [O login](#o-login).
 
 Não tem build nem instalação: é uma página `.html` + alguns arquivos `.js` e `.css` estáticos, na mesma identidade visual do Simulador de Renda da Laura. As contas ficam no Supabase do Fluxo de Caixa. Para rodar, basta publicar a pasta no GitHub Pages (ou abrir o `index.html` no navegador, com internet, por causa do login).
@@ -70,6 +71,34 @@ As fotos dos itens ficam em `frontend/img/ligue/`, com o nome `ativos-<item>.jpg
 
 ---
 
+## A Cruzadinha
+
+A página `cruzadinha.html` abre pela aba **Cruzadinha**, no alto. Ela usa o mesmo login: quem não entrou vê a tela de entrar. É uma etapa só, pensada primeiro para o celular.
+
+1. **A abertura.** Diz a regra e quanto vale terminar e cada segundo, com uma mini cruzadinha animada (ATIVO e DONO se preenchendo). Quem já jogou vê o seu recorde; quem parou no meio vê o relógio parado.
+
+2. **A capa.** Antes de começar, a grade e as dicas ficam embaçadas, com o **Pronto?** por cima: o relógio só começa quando o aluno toca em **Começar**, e ninguém lê as dicas antes disso.
+
+3. **A grade.** 12 colunas × 18 linhas, com as 16 palavras (8 deitadas e 8 em pé) e 19 cruzamentos. O aluno toca numa casa ou numa dica e escreve; tocar de novo na mesma casa troca entre deitada e em pé. A palavra marcada fica roxa e a dica dela aparece numa barra, com setas para a anterior e a próxima. As palavras entram sem acento (PATRIMONIO); a lista mostra a palavra certa com acento depois que o aluno acerta.
+   - **No celular (e no tablet)**, a barra da dica e um teclado próprio ficam no pé da tela (o teclado do celular não abre e a tela não pula). A barra tem o relógio, e tocar nele pausa. A página rola sozinha para a palavra marcada ficar acima do teclado, e a barra do topo deixa de ficar grudada enquanto o aluno joga, pra sobrar espaço.
+   - **No computador**, escreve-se no teclado: as setas mudam de casa, o espaço troca entre deitada e em pé, o Tab (ou Enter) pula para a próxima palavra e o Backspace apaga. A grade cabe inteira na altura da tela, e as dicas ficam numa coluna ao lado.
+
+4. **Acerto e erro.** Quando uma palavra fica completa, ela é conferida. Certa, as casas giram uma depois da outra e ficam verdes, um brilho passa, saem faíscas e a barra mostra a palavra; depois o cursor vai sozinho para a próxima palavra. Errada, a palavra treme em vermelho, as letras erradas caem e saem (as certas ficam) e o relógio ganha 10 segundos. O vermelho é só do erro.
+
+5. **A dica.** O botão **Dica** (e a lâmpada do teclado do celular) mostra a letra certa da casa marcada e soma 20 segundos no relógio. A casa revelada ganha uma pontinha âmbar.
+
+6. **O relógio e os pontos.** O relógio anda enquanto o aluno joga e para quando ele pausa, troca de aba ou bloqueia o celular (na volta, a grade fica escondida até ele tocar em **Continuar**). Quem recarrega a página no meio encontra a partida pausada, no mesmo tempo. Ao terminar, o aluno ganha **1.000 pontos e mais 5 por segundo que sobrou de 20 minutos**, contando o tempo do relógio mais os segundos dos erros e das dicas. Ex.: 4min 12s valem 1.000 + 948 × 5 = 5.740 pontos. Quem passa de 20 minutos fica com 1.000. Durante o jogo, embaixo do relógio, aparece quanto a cruzadinha está valendo naquele segundo.
+
+7. **O fim.** Uma onda dourada passa pela grade, sai o confete e abre um quadro com os pontos, a conta do tempo (relógio, erros, dicas, tempo final) e dos pontos, se foi recorde, a posição no ranking e as 16 palavras com o que elas querem dizer.
+
+8. **O ranking da turma.** O mesmo do Ligue os pontos (o pódio e a lista até o 10º), com o tempo embaixo do nome. Vale o melhor resultado de cada aluno; pontos iguais desempatam pelo tempo.
+
+O ranking fica na mesma tabela `game_scores` do Supabase, com `game = 'cruzadinha'`: nada novo para criar no banco. Para zerar o ranking da Cruzadinha (uma turma nova, por exemplo), rode no SQL Editor do Supabase `delete from public.game_scores where game = 'cruzadinha';` (nunca sem o `where`: a tabela guarda os outros jogos).
+
+**Para trocar as palavras ou as dicas**, edite `backend/js/cruzadinha-palavras.js`. Mudar só a dica não mexe em nada. Trocar uma palavra faz a `GRADE` guardada não bater mais: o jogo avisa no console e monta outra grade sozinho, a partir da `SEMENTE` (demora cerca de um segundo a cada abertura). Para deixar a grade nova fixa, chame `CruzaGrade.toGrade(Cruza.grade())` no console da página e cole o resultado na `GRADE`. Uma grade nova (ou a mudança de uma palavra) recomeça a partida de quem estava no meio; o recorde fica.
+
+---
+
 ## As regras e os avisos
 
 | Situação | O que acontece |
@@ -123,6 +152,7 @@ O banco guarda só as contas. O andamento do exercício (os cálculos feitos) fi
 index.html                      Vanessa e Karine: abertura, como fazer, linha do tempo,
                                 decisões, diferença total e diferença final
 ligue-os-pontos.html            o jogo Ligue os pontos
+cruzadinha.html                 a Cruzadinha
 frontend/
   css/styles.css                o visual da página (identidade Financial Experts) e o login
   img/                          logos, favicon e as duas (vanessa.png e karine.png, já
@@ -153,10 +183,20 @@ frontend/
   js/ligue.js                   o jogo: as ligações, os pontos, o recorde e o que fica
                                 guardado no navegador
   js/ligue-board.js             o tabuleiro: as linhas, o arrasto, o toque e o ímã
-  js/ligue-fx.js                as faíscas, o confete, os sons e a vibração
-  js/ligue-ranking.js           o ranking da turma (a tabela game_scores)
+  js/ligue-fx.js                as faíscas, o confete, os sons e a vibração (dos dois jogos)
+  js/ligue-ranking.js           o ranking da turma (a tabela game_scores), dos dois jogos
   js/ligue-app.js               liga o jogo: abertura, placar, dicas, o quadro do fim e
                                 os créditos das fotos
+  css/cruzadinha.css            o visual da Cruzadinha: a grade, as dicas, a capa, o
+                                teclado do celular e as animações das letras (a
+                                abertura, o placar, o quadro do fim e o ranking vêm
+                                do ligue.css)
+  js/cruzadinha-grade.js        monta a grade: os números das casas e, se a GRADE
+                                guardada não bate com as palavras, uma grade nova
+  js/cruzadinha.js              a Cruzadinha: as letras, as palavras certas, os erros,
+                                as dicas, o relógio, os pontos e o que fica guardado
+  js/cruzadinha-app.js          liga a Cruzadinha: abertura, grade, dicas, teclado,
+                                capa e pausa, o quadro do fim e o ranking
 backend/
   js/scenario.js                o período, o objetivo e as duas personagens
   js/decisions.js               as 4 decisões: textos, dados e contas, linha por linha
@@ -164,6 +204,8 @@ backend/
   js/ligue-etapas.js            o jogo: os conceitos, os itens, os textos e as regras
                                 dos pontos
   js/ligue-creditos.js          os créditos das fotos do jogo
+  js/cruzadinha-palavras.js     a Cruzadinha: as palavras, as dicas, a grade e as regras
+                                dos pontos
 ```
 
 Os ícones de todas as partes da tela se mexem quando o mouse passa, quando o aluno toca neles ou quando recebem o foco do teclado. No celular, só um toque de verdade anima: passar o dedo para rolar a página não mexe em nada. Quem pede menos movimento no sistema operacional não vê animação nenhuma (o número da diferença final já aparece pronto).
@@ -195,6 +237,9 @@ Os arquivos em `backend/js/` não tocam no DOM: são só dados. O `exercise.js`,
 | Quanto vale o acerto, a sequência, o erro e o tempo | `PONTOS`, no `backend/js/ligue-etapas.js` |
 | A foto de um item | `frontend/img/ligue/ativos-<item>.jpg` (quadrada, com o mesmo nome), e os créditos em `backend/js/ligue-creditos.js` e `frontend/img/ligue/CREDITOS.md` |
 | Quantos aparecem no ranking e de quanto em quanto tempo ele se atualiza | `TOP` e `POLL`, no `frontend/js/ligue-ranking.js` |
+| **Cruzadinha:** as palavras e as dicas | `backend/js/cruzadinha-palavras.js` (veja [A Cruzadinha](#a-cruzadinha) para trocar uma palavra) |
+| Quanto vale terminar, cada segundo, o limite de tempo e os segundos do erro e da dica | `PONTOS`, no `backend/js/cruzadinha-palavras.js` |
+| O tamanho máximo da grade (colunas e linhas) | `MAX_COLS` e `MAX_ROWS`, no `frontend/js/cruzadinha-grade.js` |
 | **Login:** o projeto Supabase | `frontend/js/config.js` |
 | Os textos da tela de entrar e as mensagens de erro | `markup()` e `friendlyError()`, no `frontend/js/auth.js` |
 
@@ -209,7 +254,8 @@ A cor de cada uma (rosa para a Vanessa, azul para a Karine) aparece no fundo do 
 - **O tema** claro ou escuro, no `localStorage`, com a mesma chave (`tema`) do Simulador de Renda e do Fluxo de Caixa: publicados no mesmo endereço, os sistemas lembram do mesmo tema. Quem nunca trocou o tema vê o claro, mesmo com o celular ou o computador no escuro.
 - **O exercício** da Vanessa e da Karine, na chave `equilibrista-calculos:` + o id da conta: o que o aluno digitou, as células certas e as etapas já conferidas. Recarregar a página não apaga nada (a tela volta na etapa em que o aluno parou), e **Recomeçar o exercício** apaga tudo.
 - **O jogo Ligue os pontos**, na chave `ligue-os-pontos:` + o id da conta: as ligações da partida, os erros, os pontos e o recorde. O recorde também vai pro banco, com o ranking, e volta quando o aluno entra em outro aparelho.
-- **O som do jogo** ligado ou desligado, na chave `ligue-som`.
+- **A Cruzadinha**, na chave `cruzadinha:` + o id da conta: as letras da partida, as palavras certas, os erros, as dicas, o tempo e o recorde. O recorde também vai pro banco, com o ranking, e volta quando o aluno entra em outro aparelho.
+- **O som dos jogos** ligado ou desligado, na chave `ligue-som` (vale para os dois).
 - **A sessão do login**, guardada pelo próprio Supabase.
 
 O que o aluno faz fica guardado só naquele navegador, mas separado por conta: num computador compartilhado, cada aluno que entra vê só o que ele fez (e quem sai volta pra tela de entrar). O exercício feito antes de existir o login (na chave antiga, `equilibrista-calculos`) passa pra primeira conta que entrar naquele navegador. Numa janela anônima (ou com o armazenamento bloqueado), tudo funciona igual, só não lembra depois de recarregar. Se os dados de `decisions.js` mudarem, uma célula guardada como certa que não bate mais com a conta nova volta a ficar em aberto.

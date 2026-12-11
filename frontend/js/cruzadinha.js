@@ -90,7 +90,8 @@
 
   // Confere as palavras que passam pela casa cell e que ficaram completas.
   // A certa trava (com as casas dela); a errada conta um erro e perde as
-  // letras erradas (as certas ficam). Devolve [{ word, ok, wrong: [casas] }].
+  // letras erradas (as certas ficam). Devolve [{ word, ok, wrong: [casas],
+  // was: { casa: a letra errada que saiu } }].
   function check(cell) {
     var c = grade.cells[cell];
     var out = [];
@@ -107,11 +108,16 @@
       state.order.push(res.word.key);
       res.word.cells.forEach(function (k) { state.locked[k] = true; });
     });
+    // uma letra que fecha duas palavras erradas conta um erro só
+    if (out.some(function (res) { return !res.ok; })) state.errors++;
     out.forEach(function (res) {
       if (res.ok) return;
-      state.errors++;
       res.wrong = res.wrong.filter(function (k) { return !state.locked[k]; });
-      res.wrong.forEach(function (k) { delete state.letters[k]; });
+      res.was = {};
+      res.wrong.forEach(function (k) {
+        if (state.letters[k]) res.was[k] = state.letters[k];
+        delete state.letters[k];
+      });
     });
     return out;
   }

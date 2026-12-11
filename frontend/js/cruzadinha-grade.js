@@ -1,15 +1,18 @@
 (function (global) {
   "use strict";
 
-  // A grade da cruzadinha, montada a partir da lista de palavras
-  // (backend/js/cruzadinha-palavras.js). O cruzamento é sorteado, mas com
-  // uma semente fixa: todo mundo recebe a mesma grade (o ranking é justo), e
-  // ela só muda se mudar a lista ou a semente.
+  // A grade da cruzadinha, a partir da lista de palavras
+  // (backend/js/cruzadinha-palavras.js). Normalmente ela já vem pronta, na
+  // GRADE de lá (onde cada palavra começa e se vai deitada ou em pé): aqui só
+  // se numeram as casas. Todo mundo recebe a mesma grade, e o ranking é justo.
   //
-  // De várias tentativas, fica a que cabe melhor na tela de um celular em pé
-  // (as casas maiores) e que tem mais cruzamentos (mais letras se ajudando).
-  // As palavras compridas tendem a ficar em pé, pra grade não passar da
-  // largura (MAX_COLS).
+  // Se a GRADE não bater com as palavras (alguém trocou uma), o jogo monta
+  // outra aqui: o cruzamento é sorteado, mas com a SEMENTE fixa, então todo
+  // mundo ainda recebe a mesma. De várias tentativas (TENTATIVAS), fica a que
+  // cabe melhor na tela de um celular em pé (as casas maiores) e que tem mais
+  // cruzamentos. A palavra mais comprida entra em pé, pra grade não passar da
+  // largura (MAX_COLS). Isso leva cerca de um segundo: para deixar a grade
+  // nova fixa, cole CruzaGrade.toGrade(Cruza.grade()) na GRADE.
 
   var MAX_COLS = 12;
   var MAX_ROWS = 18;

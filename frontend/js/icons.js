@@ -65,6 +65,7 @@
     grade: '<rect class="ico-sq1" x="9" y="2.5" width="6" height="6" rx="1.2"/><rect x="3" y="9" width="6" height="6" rx="1.2"/><rect class="ico-sq2" x="9" y="9" width="6" height="6" rx="1.2"/><rect x="15" y="9" width="6" height="6" rx="1.2"/><rect class="ico-sq3" x="9" y="15.5" width="6" height="6" rx="1.2"/>',
     cronometro: '<circle cx="12" cy="13.5" r="7.5"/><path d="M10 2.5h4M12 2.5V6M18.4 6.6l1.3-1.3"/><path class="ico-hands" d="M12 13.5V9.5"/>',
     pausa: '<rect x="6.5" y="5" width="3.8" height="14" rx="1.3"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.3"/>',
+    continuar: '<path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z"/>',
     apagar: '<path d="M9 5.5h10.5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-6.2-6.5z"/><path class="ico-x" d="M12.3 9.3l5.4 5.4M17.7 9.3l-5.4 5.4"/>'
   };
 

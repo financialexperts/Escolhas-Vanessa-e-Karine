@@ -1,8 +1,8 @@
 (function (global) {
   "use strict";
 
-  // Os efeitos do "Ligue os pontos": as faíscas de uma ligação certa e o
-  // confete do fim da etapa (num canvas por cima da tela, que não pega
+  // Os efeitos dos jogos ("Ligue os pontos" e a Cruzadinha): as faíscas de
+  // um acerto e o confete do fim (num canvas por cima da tela, que não pega
   // toque nenhum), os sons (feitos na hora pelo navegador, sem arquivo) e a
   // vibração do celular. Quem pede menos movimento no sistema não vê faísca
   // nem confete.

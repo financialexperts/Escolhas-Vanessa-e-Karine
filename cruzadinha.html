@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cruzadinha - Vanessa e Karine</title>
+<meta name="description" content="A cruzadinha da aula das escolhas da Vanessa e da Karine: patrimônio, receita, juros, ativo, passivo e mais. Quanto mais rápido, mais pontos.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F7FA" id="meta-theme-color">
+<link rel="icon" type="image/png" href="frontend/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="frontend/css/styles.css">
+<!-- o ligue.css traz o que os dois jogos dividem: a abertura, o placar, o
+     recado, a janela do fim e o ranking -->
+<link rel="stylesheet" href="frontend/css/ligue.css">
+<link rel="stylesheet" href="frontend/css/cruzadinha.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="index.html" aria-label="Ir para o exercício da Vanessa e da Karine">
+      <img class="brand__logo brand__logo--light" src="frontend/img/finexperts-preto.png" alt="Financial Experts">
+      <img class="brand__logo brand__logo--dark" src="frontend/img/financial-experts-branco.png" alt="Financial Experts">
+    </a>
+    <span class="brand__sep" aria-hidden="true"></span>
+
+    <!-- as abas do sistema: a mesma lista em todas as páginas, com a da
+         página aberta marcada no aria-current -->
+    <nav class="tabs" aria-label="Atividades">
+      <a class="tabs__link fx" href="index.html"><span data-icon="balanca"></span><span class="tabs__text">Vanessa e Karine</span></a>
+      <a class="tabs__link fx" href="ligue-os-pontos.html"><span data-icon="ligar"></span><span class="tabs__text">Ligue os pontos</span></a>
+      <a class="tabs__link fx" href="cruzadinha.html" aria-current="page"><span data-icon="grade"></span><span class="tabs__text">Cruzadinha</span></a>
+    </nav>
+
+    <!-- quem entrou e o botão de sair (session.js) -->
+    <div class="userbox" id="userbox" hidden>
+      <span class="userbox__name" id="userbox-name"></span>
+      <button class="btn btn--ghost glass btn--sm" id="btn-logout" type="button">Sair</button>
+    </div>
+
+    <button class="iconbtn glass" id="tema" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ O LOGIN ============ -->
+  <!-- até alguém entrar, o session.js mostra uma destas telas no lugar do
+       jogo; a de entrar / criar conta é montada pelo auth.js -->
+  <section id="view-loading" class="loading">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Carregando…</p>
+  </section>
+  <section id="view-setup" class="panel" hidden></section>
+  <section id="view-auth" class="panel auth" hidden
+    data-auth-title="Entre para jogar."
+    data-auth-text="Com a sua conta, você joga a Cruzadinha, o seu tempo fica guardado e você entra no ranking da turma."></section>
+
+  <div id="view-app" hidden>
+
+  <!-- ============ A ABERTURA ============ -->
+  <!-- os números vêm de backend/js/cruzadinha-palavras.js (cruzadinha-app.js põe) -->
+  <section class="card lintro" aria-labelledby="intro-title">
+    <div class="lintro__text">
+      <p class="card__kicker intro__tag"><span data-icon="grade"></span>Palavras cruzadas</p>
+      <h1 id="intro-title">Cruzadinha</h1>
+      <p class="intro__lead" id="x-lead"></p>
+
+      <div class="lfacts" role="group" aria-label="Como é o jogo">
+        <div class="fact fx">
+          <span class="itile itile--violet" data-icon="grade"></span>
+          <div class="fact__body">
+            <p class="fact__label">Palavras</p>
+            <p class="fact__value" id="fact-words">—</p>
+          </div>
+        </div>
+        <div class="fact fx">
+          <span class="itile itile--amber" data-icon="trofeu"></span>
+          <div class="fact__body">
+            <p class="fact__label">Ao terminar</p>
+            <p class="fact__value" id="fact-finish">—</p>
+          </div>
+        </div>
+        <div class="fact fx">
+          <span class="itile itile--blue" data-icon="cronometro"></span>
+          <div class="fact__body">
+            <p class="fact__label">Por segundo</p>
+            <p class="fact__value" id="fact-second">—</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lintro__go">
+        <button class="btn btn--primary glass fx" type="button" id="btn-play"><span data-icon="foguete"></span><span id="btn-play-text">Começar a cruzadinha</span></button>
+        <p class="lintro__progress" id="intro-progress" hidden></p>
+      </div>
+    </div>
+
+    <!-- como jogar: uma demonstração que se repete (as letras entram e a
+         palavra certa fica verde); o desenho é montado pelo cruzadinha-app.js -->
+    <aside class="lhow" aria-labelledby="how-title">
+      <p class="lhow__title" id="how-title"><span class="itile itile--violet itile--xs" data-icon="grade"></span>Como jogar</p>
+      <div class="xdemo" id="x-demo" aria-hidden="true"></div>
+      <ol class="lhow__steps">
+        <li><strong>Toque numa casa</strong> (ou numa dica) e escreva a palavra. Tocar de novo na casa troca entre deitada e em pé.</li>
+        <li>Palavra certa fica <strong>verde</strong>. Errada treme, as letras erradas saem e o relógio ganha <span id="how-err">10 s</span>.</li>
+        <li id="how-points">O relógio começa quando você toca em Começar. Quanto mais rápido você terminar, mais pontos.</li>
+      </ol>
+    </aside>
+  </section>
+
+  <!-- ============ O JOGO ============ -->
+  <section class="lgame" id="sec-game" aria-labelledby="stage-title">
+    <div class="card lstage xstage" id="stage">
+      <header class="lstage__head">
+        <div class="lstage__title head">
+          <span id="stage-ico" class="lstage__ico"></span>
+          <div>
+            <p class="card__kicker" id="stage-kicker"></p>
+            <h2 class="invcard__title" id="stage-title"></h2>
+            <p class="lstage__lead" id="stage-lead"></p>
+          </div>
+        </div>
+
+        <!-- o placar: o relógio (com quanto a cruzadinha está valendo agora),
+             as palavras certas e os erros -->
+        <div class="lhud">
+          <p class="lhud__score xclock" id="hud-clock-box">
+            <span class="lhud__label">Tempo</span>
+            <span class="lhud__points" id="hud-clock">0:00</span>
+            <span class="lhud__combo xclock__worth" id="hud-worth"></span>
+          </p>
+          <div class="lhud__nums">
+            <p class="lhud__num"><span class="lhud__label">Palavras</span><span class="lhud__val"><span id="hud-done">0</span>/<span id="hud-total">0</span></span></p>
+            <p class="lhud__num lhud__num--err"><span class="lhud__label">Erros</span><span class="lhud__val" id="hud-errors">0</span></p>
+          </div>
+          <div class="xhud__btns">
+            <button class="iconbtn glass" id="btn-pause" type="button" aria-label="Pausar o relógio" title="Pausar o relógio"></button>
+            <button class="iconbtn glass lhud__sound" id="btn-sound" type="button" aria-pressed="true" aria-label="Desligar o som"></button>
+          </div>
+        </div>
+        <span class="lprogress" aria-hidden="true"><span class="lprogress__fill" id="hud-bar"></span></span>
+      </header>
+
+      <div class="xplay" id="play">
+        <div class="xmain">
+          <!-- a dica da palavra marcada (no computador; no celular ela fica
+               no pé da tela, junto do teclado) -->
+          <div class="xclue xclue--inline" id="clue-inline" aria-live="polite"></div>
+
+          <!-- a grade (cruzadinha-app.js monta) e a capa que cobre a grade
+               antes de começar e na pausa -->
+          <div class="xboard" id="board">
+            <div class="xgrid" id="grid" tabindex="0" role="group" aria-label="Grade da cruzadinha. Escreva com o teclado; as setas mudam de casa."></div>
+            <div class="xcover" id="cover" hidden>
+              <div class="xcover__card">
+                <span class="xcover__ico" id="cover-ico"></span>
+                <p class="xcover__title" id="cover-title"></p>
+                <p class="xcover__text" id="cover-text"></p>
+                <button class="btn btn--primary glass fx" type="button" id="cover-go"><span data-icon="foguete"></span><span id="cover-go-text">Começar</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- as dicas, deitadas e em pé -->
+        <aside class="xclues" id="clues" aria-label="As dicas"></aside>
+      </div>
+
+      <div class="lstage__foot">
+        <p class="lstage__tip" id="stage-tip"></p>
+        <div class="xfoot__btns">
+          <button class="btn btn--ghost glass fx" type="button" id="btn-hint"><span data-icon="lampada"></span><span id="btn-hint-text">Dica</span></button>
+          <button class="btn btn--ghost glass fx" type="button" id="btn-restart"><span data-icon="recomecar"></span>Recomeçar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- o ranking da turma (ligue-ranking.js monta) -->
+    <section class="card granking" id="ranking" aria-label="Ranking da turma"></section>
+  </section>
+
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>As dicas falam das escolhas da Vanessa e da Karine, da aula.</p>
+    <p>Copyright © 2026 Financial Experts.</p>
+  </div>
+</footer>
+
+<!-- o pé da tela no celular: a dica da palavra marcada (com o relógio) e o
+     teclado da cruzadinha (o do celular não abre) -->
+<div class="xdock" id="dock" hidden>
+  <div class="xdock__in">
+    <div class="xclue xclue--dock" id="clue-dock"></div>
+    <div class="xkeys" id="keys" role="group" aria-label="Teclado"></div>
+  </div>
+</div>
+
+<!-- os recados (erro, dica) -->
+<div class="lcoach" id="coach" role="status" aria-live="polite" hidden>
+  <span class="lcoach__ico" id="coach-ico" aria-hidden="true"></span>
+  <div class="lcoach__body">
+    <p class="lcoach__title" id="coach-title"></p>
+    <p class="lcoach__text" id="coach-text"></p>
+  </div>
+  <button class="lcoach__close" id="coach-close" type="button" aria-label="Fechar o recado">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+  </button>
+</div>
+
+<!-- a cruzadinha completa: os pontos (e de onde vieram), a posição no
+     ranking e as palavras com o que elas querem dizer -->
+<dialog class="ldone" id="done" aria-labelledby="done-title">
+  <div class="ldone__scroll">
+    <div class="ldone__score">
+      <span class="ldone__medal" id="done-medal" aria-hidden="true"></span>
+      <p class="ldone__points"><span class="ldone__num" id="done-points">0</span><span class="ldone__unit">pontos</span></p>
+      <p class="ldone__record" id="done-record" hidden></p>
+    </div>
+    <p class="card__kicker ldone__kicker" id="done-kicker"></p>
+    <h2 class="ldone__title" id="done-title"></h2>
+    <p class="ldone__sub" id="done-sub"></p>
+    <ul class="ldone__tally" id="done-tally"></ul>
+    <p class="ldone__rank" id="done-rank" hidden></p>
+    <p class="ldone__rtitle"><span class="itile itile--green itile--xs" data-icon="conferir"></span>As palavras e o que elas querem dizer</p>
+    <ul class="ldone__list" id="done-list"></ul>
+  </div>
+  <div class="ldone__actions">
+    <button class="btn btn--ghost glass fx" type="button" id="done-again"><span data-icon="recomecar"></span>Jogar de novo</button>
+    <button class="btn btn--primary glass fx" type="button" id="done-next" autofocus><span data-icon="trofeu"></span>Ver o ranking</button>
+  </div>
+</dialog>
+
+<!-- as faíscas e o confete (ligue-fx.js): por cima de tudo, sem pegar toque -->
+<canvas class="lfx" id="fx-canvas" aria-hidden="true"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="frontend/js/config.js"></script>
+<script src="frontend/js/supabaseClient.js"></script>
+<!-- os dados vêm antes: os módulos do frontend leem deles assim que carregam -->
+<script src="backend/js/cruzadinha-palavras.js"></script>
+<script src="frontend/js/format.js"></script>
+<script src="frontend/js/icons.js"></script>
+<script src="frontend/js/cruzadinha-grade.js"></script>
+<script src="frontend/js/cruzadinha.js"></script>
+<script src="frontend/js/ligue-fx.js"></script>
+<script src="frontend/js/ligue-ranking.js"></script>
+<script src="frontend/js/auth.js"></script>
+<script src="frontend/js/google-auth.js"></script>
+<script src="frontend/js/ui.js"></script>
+<script src="frontend/js/session.js"></script>
+<script src="frontend/js/cruzadinha-app.js"></script>
+</body>
+</html>
