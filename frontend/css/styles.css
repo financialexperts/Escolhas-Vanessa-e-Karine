@@ -914,7 +914,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding:22px 0 40px;font
    metade dele */
 @media (max-width:440px){
   .tabs__link [data-icon]{display:none}
-  .tabs__link{font-size:13px}
+  .tabs__link{flex:1 1 auto;font-size:13px}
 }
 @media (max-width:345px){
   .topbar .tabs__link{padding:0 3px;font-size:11.5px;letter-spacing:-.02em}
