@@ -2,8 +2,9 @@
   "use strict";
 
   // A tela de entrar / criar conta / esqueci a senha, trazida do Fluxo de
-  // Caixa, com as mesmas contas (o mesmo projeto Supabase). Ela é montada
-  // aqui dentro do #view-auth, e o session.js decide quando ela aparece.
+  // Caixa e da Teoria das caixas, com as mesmas contas (o mesmo projeto
+  // Supabase). Ela é montada aqui dentro do #view-auth, e o session.js
+  // decide quando ela aparece.
   //
   // As abas "Entrar" e "Criar conta" usam as classes .authtabs/.authtab
   // (no Fluxo de Caixa são .tabs/.tab), como na Teoria das caixas.
@@ -36,20 +37,40 @@
       '<p class="authsep" aria-hidden="true">ou</p>';
   }
 
-  // O título e o texto da abertura mudam de página pra página: cada uma
-  // pode trazer os seus no #view-auth (data-auth-title e data-auth-text).
-  // Sem eles, fica o do exercício.
-  function markup(container) {
-    var esc = global.Format.esc;
-    var title = container.getAttribute("data-auth-title") || "Entre para fazer a atividade.";
-    var text = container.getAttribute("data-auth-text") ||
-      "Com a sua conta, você faz os cálculos das escolhas da Vanessa e da Karine, e o seu progresso fica guardado.";
-    return '<div class="auth__intro">' +
-        '<p class="card__kicker intro__tag">Educação financeira</p>' +
-        "<h1>" + esc(title) + "</h1>" +
-        "<p>" + esc(text) + "</p>" +
-      "</div>" +
+  // A capa, do lado do cartão: o nome do sistema, um título, uma frase e as
+  // imagens (duas telas de verdade, no claro e no escuro, e uma figura). Cada
+  // página diz os seus no <section id="view-auth">: data-tag, data-title,
+  // data-text e data-capa (o começo do nome dos arquivos de
+  // frontend/img/login/). O visual é o login.css.
+  function capa(container) {
+    function dado(nome) {
+      return (container.getAttribute("data-" + nome) || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+    }
+    var base = "frontend/img/login/" + dado("capa");
+    function img(cls, fim, h) {
+      return '<img class="' + cls + '" src="' + base + fim + '.webp" alt=""' +
+        (h ? ' width="340" height="' + h + '"' : "") + ' loading="lazy" decoding="async">';
+    }
+    function fone(n, h) {
+      return '<div class="capa__fone capa__fone--' + n + '"><div class="capa__tela">' +
+        img("capa__claro", "-" + n + "-claro", h) + img("capa__escuro", "-" + n + "-escuro", h) +
+        "</div></div>";
+    }
+    return '<div class="auth__intro capa">' +
+        '<div class="capa__texto">' +
+          '<p class="capa__tag">' + dado("tag") + "</p>" +
+          "<h1>" + dado("title") + "</h1>" +
+          '<p class="capa__sub">' + dado("text") + "</p>" +
+        "</div>" +
+        (dado("capa") ? '<div class="capa__arte" aria-hidden="true">' +
+          img("capa__figura", "-figura") + fone(2, 560) + fone(1, 660) +
+        "</div>" : "") +
+      "</div>";
+  }
 
+  function markup(container) {
+    return capa(container) +
       '<div class="card auth__card">' +
         '<div class="authtabs" role="tablist" aria-label="Escolha entrar ou criar conta">' +
           '<button class="authtab glass" role="tab" id="tab-login" aria-controls="pane-login" aria-selected="true" type="button">Entrar</button>' +
@@ -102,6 +123,8 @@
             '<button class="btn btn--primary glass" type="submit" id="newpass-submit">Salvar nova senha</button>' +
           "</div>" +
         "</form>" +
+
+        '<p class="auth__nota">A mesma conta vale em todos os sistemas da Financial Experts.</p>' +
       "</div>";
   }
 

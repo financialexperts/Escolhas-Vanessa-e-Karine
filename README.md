@@ -138,11 +138,13 @@ A página abre numa tela de **Entrar / Criar conta**, a mesma do Fluxo de Caixa 
 - **Esqueceu a senha?** manda um link pro e-mail. O link volta pra página em que o aluno estava, que pede a senha nova.
 - **Sair** volta pra tela de entrar. A página recarrega, pra nada do aluno anterior ficar na tela.
 
+A tela de entrar tem dois lados. Num fica a **capa**, que é só deste sistema: o nome, um título, uma frase, dois celulares com telas de verdade e uma figura. No outro, o **cartão de entrar**, igual em todos os sistemas. O visual é o `frontend/css/login.css`, uma **cópia idêntica em todos**: o que mudar num, copie pros outros. Os textos ficam nos `data-*` do `<section id="view-auth">` de cada página, e as imagens, em `frontend/img/login/`: `vk-…` (o exercício), `ligue-…` e `cruz-…` (os jogos) (`-1` é o celular da frente, `-2` o de trás, cada um no claro e no escuro, e `-figura`). Os celulares são fotos das telas: se uma delas mudar muito, troque o arquivo por uma foto nova, com o mesmo nome e o mesmo tamanho.
+
 Pra os links do e-mail (trocar a senha, confirmar a conta) voltarem pra este sistema, e não pro Fluxo de Caixa, o endereço dele tem que estar em **Authentication → URL Configuration → Redirect URLs**, no painel do Supabase. No GitHub Pages, é algo como `https://financialexperts.github.io/Escolhas-Vanessa-e-Karine/**`.
 
 O **Continuar com o Google** volta pelo mesmo endereço, então também depende dessa lista. E o Google precisa estar ligado em **Authentication → Sign In / Providers → Google**, com o Client ID e o Client Secret de um cliente OAuth do Google Cloud (que tem que ter `https://xorqsuqjmvkyzgagdxfz.supabase.co/auth/v1/callback` em *URIs de redirecionamento autorizados*). Enquanto ele estiver desligado, o botão só avisa que o login com o Google ainda não está disponível.
 
-O banco guarda só as contas. O andamento do exercício (os cálculos feitos) fica guardado no navegador, separado por conta (veja [O que fica guardado no navegador](#o-que-fica-guardado-no-navegador)). O nome do topo é o "Nome completo" do Criar conta.
+O andamento do exercício (os cálculos feitos) fica na tabela **`worksheets`**, a mesma do Milionário em 3 passos (já criada: **não precisa criar nada no Supabase**), com `sheet` igual a `vanessa-e-karine`. Ele também fica no navegador: abre na hora, sem esperar o banco, e vale o mais novo dos dois. Um exercício feito antes disso, que só existia no navegador, vai pra conta na primeira vez que o aluno abrir a página naquele aparelho. Veja [O que fica guardado](#o-que-fica-guardado). O nome do topo é o "Nome completo" do Criar conta.
 
 ---
 
@@ -157,6 +159,9 @@ frontend/
   css/styles.css                o visual da página (identidade Financial Experts) e o login
   img/                          logos, favicon e as duas (vanessa.png e karine.png, já
                                 sem fundo; Vanessa.jpg e Karine.avif são as originais)
+  css/login.css                 a tela de entrar (a mesma em todos os sistemas)
+  img/login/                    as imagens da capa da tela de entrar
+  img/link-*.jpg                a imagem da prévia do link (WhatsApp)
   js/config.js                  o projeto Supabase do login (o mesmo do Fluxo de Caixa)
   js/supabaseClient.js          liga o cliente do Supabase
   js/auth.js                    a tela de entrar / criar conta / esqueci a senha
@@ -177,7 +182,9 @@ frontend/
                                 do jeito da planilha, e os medidores do alto
   js/timeline.js                a linha do tempo das decisões
   js/result.js                  a diferença final
-  js/app.js                     as duas e o balão, o botão de recomeçar, liga tudo
+  js/sync.js                    o guardar o exercício no banco (tabela worksheets)
+  js/app.js                     as duas e o balão, o botão de recomeçar e o aviso de onde o
+                                exercício está guardado, liga tudo
   css/ligue.css                 o visual do jogo Ligue os pontos e do ranking
   img/ligue/                    as fotos dos itens do jogo e os créditos (CREDITOS.md)
   js/ligue.js                   o jogo: as ligações, os pontos, o recorde e o que fica
@@ -241,7 +248,8 @@ Os arquivos em `backend/js/` não tocam no DOM: são só dados. O `exercise.js`,
 | Quanto vale terminar, cada segundo, o limite de tempo e os segundos do erro e da dica | `PONTOS`, no `backend/js/cruzadinha-palavras.js` |
 | O tamanho máximo da grade (colunas e linhas) | `MAX_COLS` e `MAX_ROWS`, no `frontend/js/cruzadinha-grade.js` |
 | **Login:** o projeto Supabase | `frontend/js/config.js` |
-| Os textos da tela de entrar e as mensagens de erro | `markup()` e `friendlyError()`, no `frontend/js/auth.js` |
+| Os textos da capa da tela de entrar | `data-tag`, `data-title` e `data-text`, no `<section id="view-auth">` de cada página |
+| Os campos e as mensagens de erro da tela de entrar | `markup()` e `friendlyError()`, no `frontend/js/auth.js` (cópia idêntica em 6 sistemas) |
 
 Cada conta de `decisions.js` é uma lista como `["desv", "×", "preco"]`: os nomes são linhas de cima da mesma pessoa, `"v.total"` e `"k.total"` são linhas da Vanessa e da Karine (usado na diferença), e `"years"` são os anos que a decisão pesa (40, 32 ou 25). Um número fixo é `{ n: 12, unit: "meses" }`. A dica que o aluno vê quando erra é essa mesma conta, escrita com os nomes das linhas. Nos textos, `{v.perda}` e `{k.perda}` viram os valores da Vanessa e da Karine, `{diff}` a diferença entre as duas, `{years}` os anos da decisão e `{end}` o último ano do período.
 
@@ -249,16 +257,16 @@ A cor de cada uma (rosa para a Vanessa, azul para a Karine) aparece no fundo do 
 
 ---
 
-## O que fica guardado no navegador
+## O que fica guardado
 
 - **O tema** claro ou escuro, no `localStorage`, com a mesma chave (`tema`) do Simulador de Renda e do Fluxo de Caixa: publicados no mesmo endereço, os sistemas lembram do mesmo tema. Quem nunca trocou o tema vê o claro, mesmo com o celular ou o computador no escuro.
-- **O exercício** da Vanessa e da Karine, na chave `equilibrista-calculos:` + o id da conta: o que o aluno digitou, as células certas e as etapas já conferidas. Recarregar a página não apaga nada (a tela volta na etapa em que o aluno parou), e **Recomeçar o exercício** apaga tudo.
+- **O exercício** da Vanessa e da Karine, no banco (tabela `worksheets`) e no navegador, na chave `equilibrista-calculos:` + o id da conta: o que o aluno digitou, as células certas e as etapas já conferidas. Recarregar a página não apaga nada (a tela volta na etapa em que o aluno parou), e **Recomeçar o exercício** apaga tudo.
 - **O jogo Ligue os pontos**, na chave `ligue-os-pontos:` + o id da conta: as ligações da partida, os erros, os pontos e o recorde. O recorde também vai pro banco, com o ranking, e volta quando o aluno entra em outro aparelho.
 - **A Cruzadinha**, na chave `cruzadinha:` + o id da conta: as letras da partida, as palavras certas, os erros, as dicas, o tempo e o recorde. O recorde também vai pro banco, com o ranking, e volta quando o aluno entra em outro aparelho.
 - **O som dos jogos** ligado ou desligado, na chave `ligue-som` (vale para os dois).
 - **A sessão do login**, guardada pelo próprio Supabase.
 
-O que o aluno faz fica guardado só naquele navegador, mas separado por conta: num computador compartilhado, cada aluno que entra vê só o que ele fez (e quem sai volta pra tela de entrar). O exercício feito antes de existir o login (na chave antiga, `equilibrista-calculos`) passa pra primeira conta que entrar naquele navegador. Numa janela anônima (ou com o armazenamento bloqueado), tudo funciona igual, só não lembra depois de recarregar. Se os dados de `decisions.js` mudarem, uma célula guardada como certa que não bate mais com a conta nova volta a ficar em aberto.
+Tudo fica separado por conta: num computador compartilhado, cada aluno que entra vê só o que ele fez (e quem sai volta pra tela de entrar). O exercício feito antes de existir o login (na chave antiga, `equilibrista-calculos`) passa pra primeira conta que entrar naquele navegador. Numa janela anônima (ou com o armazenamento bloqueado), tudo funciona igual, só não lembra depois de recarregar. Se os dados de `decisions.js` mudarem, uma célula guardada como certa que não bate mais com a conta nova volta a ficar em aberto.
 
 ---
 
