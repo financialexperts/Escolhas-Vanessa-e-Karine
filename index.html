@@ -119,6 +119,8 @@
         <h2 class="invcard__title" id="dc-title">Os cálculos das duas</h2>
         <p class="invcard__sub">Cada decisão é uma etapa: use os dados da história para fazer os cálculos, como na planilha, e confira as suas respostas. A próxima etapa só abre quando todos os cálculos estão certos.</p>
       </div>
+      <!-- onde o exercício está guardado: o app.js preenche -->
+      <p class="savestate" id="p-save"></p>
     </div>
 
     <!-- como a planilha funciona: as cores das linhas e o que dá pra digitar.
@@ -231,7 +233,7 @@
   </button>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
 <script src="frontend/js/config.js"></script>
 <script src="frontend/js/supabaseClient.js"></script>
 <!-- os dados vêm antes: os módulos do frontend leem deles assim que carregam -->
@@ -250,6 +252,7 @@
 <script src="frontend/js/google-auth.js"></script>
 <script src="frontend/js/ui.js"></script>
 <script src="frontend/js/session.js"></script>
+<script src="frontend/js/sync.js"></script>
 <script src="frontend/js/app.js"></script>
 </body>
 </html>

@@ -28,9 +28,16 @@
   // Tudo isso fica guardado no navegador, pra recarregar a página não apagar
   // o que o aluno já fez, e separado por conta ("equilibrista-calculos:" e o
   // id de quem entrou): num computador compartilhado, cada aluno vê só o que
-  // ele fez. O open() escolhe a conta.
+  // ele fez. O open() escolhe a conta. Também vai pra conta do aluno no banco
+  // (sync.js), pra continuar em outro aparelho.
+  //
+  // savedAt: quando o exercício mudou pela última vez (ISO), pra saber qual é
+  // o mais novo, o daqui ou o do banco.
   var BASE = "equilibrista-calculos";
   var KEY = BASE;
+  var savedAt = null;
+  var touched = false;   // o aluno já mexeu no exercício desde que ele abriu
+  var listeners = [];
 
   function round2(n) { return Math.round(n * 100) / 100; }
 
@@ -227,7 +234,7 @@
   function setText(id, value) {
     if (!BY_ID[id] || done[id]) return;
     text[id] = String(value).slice(0, 80);
-    save();
+    changed();
   }
 
   function isDone(group) {
@@ -284,7 +291,7 @@
       }
     });
     checked[group] = true;
-    save();
+    changed();
     return { results: results };
   }
 
@@ -300,7 +307,7 @@
       delete done[f.id];
     });
     delete checked[group];
-    save();
+    changed();
     return "";
   }
 
@@ -345,6 +352,24 @@
     text = {};
     done = {};
     checked = {};
+    changed();
+  }
+
+  // toda mudança do aluno passa por aqui: guarda e avisa quem ouve (sync.js)
+  function changed() {
+    touched = true;
+    savedAt = new Date().toISOString();
+    save();
+    listeners.forEach(function (fn) { fn(); });
+  }
+
+  // troca o exercício inteiro pelo do banco, que era mais novo
+  function replace(src, when) {
+    text = {};
+    done = {};
+    checked = {};
+    fillFrom(src);
+    savedAt = when || null;
     save();
   }
 
@@ -353,15 +378,14 @@
   // exercício funciona igual, só não lembra depois de recarregar.
   function save() {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ text: text, done: done, checked: checked }));
+      localStorage.setItem(KEY, JSON.stringify({ text: text, done: done, checked: checked, savedAt: savedAt }));
     } catch (err) {}
   }
 
-  // Volta o que estava guardado. Se os dados de decisions.js mudaram depois,
-  // um "ok" que não bate mais com a conta volta a ficar em aberto.
-  function load() {
-    var saved = null;
-    try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (err) { saved = null; }
+  // Volta o que estava guardado (no navegador ou no banco). Se os dados de
+  // decisions.js mudaram depois, um "ok" que não bate mais com a conta volta a
+  // ficar em aberto.
+  function fillFrom(saved) {
     if (!saved || typeof saved !== "object") return;
     var t = saved.text || {};
     var d = saved.done || {};
@@ -376,6 +400,16 @@
     groups().forEach(function (g) { if (c[g] === true) checked[g] = true; });
   }
 
+  function load() {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (err) { saved = null; }
+    if (!saved || typeof saved !== "object") return;
+    fillFrom(saved);
+    // o exercício de antes do banco não tem data: ele vai pra conta na
+    // primeira vez que abrir (sync.js)
+    savedAt = typeof saved.savedAt === "string" && !isNaN(Date.parse(saved.savedAt)) ? saved.savedAt : null;
+  }
+
   // Abre o exercício de quem entrou, com o que ficou guardado na conta dele.
   // O que foi feito antes de existir o login (guardado sem conta) passa pra
   // primeira conta que entrar neste navegador.
@@ -384,6 +418,8 @@
     text = {};
     done = {};
     checked = {};
+    savedAt = null;
+    touched = false;
     try {
       if (localStorage.getItem(KEY) === null && localStorage.getItem(BASE) !== null) {
         localStorage.setItem(KEY, localStorage.getItem(BASE));
@@ -417,6 +453,10 @@
     decisionsDone: decisionsDone,
     totals: totals,
     started: started,
-    reset: reset
+    reset: reset,
+    replace: replace,
+    onChange: function (fn) { listeners.push(fn); },
+    touched: function () { return touched; },
+    snapshot: function () { return { data: { text: text, done: done, checked: checked }, savedAt: savedAt }; }
   };
 })(window);

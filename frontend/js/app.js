@@ -1,5 +1,5 @@
 // O exercício só começa quando alguém entra (session.js): cada conta tem o
-// seu exercício guardado no navegador.
+// seu, guardado no navegador e no banco (sync.js).
 window.Session.ready(function (user) {
   "use strict";
 
@@ -94,6 +94,34 @@ window.Session.ready(function (user) {
   // o que ficou guardado de antes já pode ter terminado o exercício: o
   // resultado aparece, sem levar a tela até lá
   if (Ex.isDone("total")) window.ResultView.show();
+
+  /* ============ guardado ============ */
+  // O aviso do alto da planilha: onde o exercício está guardado (sync.js).
+  // reason (só quando ele está só no navegador) vai no title, pra o professor
+  // descobrir o motivo.
+  var STATUS = {
+    loading: { icon: "relogio", text: "Abrindo o seu exercício…" },
+    saving: { icon: "relogio", text: "Salvando…" },
+    cloud: { icon: "conferir", text: "Salvo na sua conta" },
+    local: { icon: "alerta", text: "Salvo só neste navegador" }
+  };
+  function setStatus(state, reason) {
+    var s = STATUS[state];
+    var box = el("p-save");
+    if (!s || !box) return;
+    box.title = reason || "";
+    if (box.getAttribute("data-state") === state) return;
+    box.setAttribute("data-state", state);
+    box.innerHTML = window.Icons.svg(s.icon) + "<span>" + s.text + "</span>";
+  }
+  // o exercício do banco era mais novo (feito em outro aparelho): redesenha
+  function veioDoBanco() {
+    window.SheetView.render();
+    syncTimeline();
+    if (Ex.isDone("total")) window.ResultView.show();
+    else window.ResultView.hide();
+  }
+  window.Sync.start(user.id, window.Session.fullName, veioDoBanco, setStatus);
 
   // Recomeçar apaga tudo o que o aluno fez: se já tem alguma coisa, pergunta
   // antes.

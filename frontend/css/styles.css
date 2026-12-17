@@ -6,12 +6,12 @@
   --surface-2:#F9F8FA;
   --ink:#272259;
   --ink-soft:#57537E;
-  --muted:#827F9F;
+  --muted:#656285;
   --line:#DCDCE4;
   --line-strong:#BEBDCD;
   --accent:#2FE39A;
   --accent-hover:#28C183;
-  --accent-ink:#21867A;
+  --accent-ink:#1B6F65;
   --accent-soft:#DFF7EC;
   --accent-contrast:#151238;
   --warm:#D97B2B;
@@ -426,6 +426,22 @@ button{font:inherit;color:inherit}
 .sim__head{margin-top:44px}
 .invcard__title{font-size:clamp(21px,2.6vw,26px);line-height:1.15}
 .invcard__sub{margin-top:5px;font-size:14.5px;color:var(--ink-soft)}
+
+/* onde está guardado: salvando, salvo na conta (verde) ou só neste navegador
+   (laranja, com o motivo no title). O mesmo do Milionário em 3 passos. */
+.sim__head{flex-wrap:wrap}
+.sim__head > div{flex:1 1 280px}
+.savestate{display:inline-flex;align-items:center;gap:7px;align-self:center;margin-left:auto;padding:6px 12px 6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:var(--shadow-sm);font-size:13px;font-weight:500;line-height:1.3;color:var(--muted);white-space:nowrap}
+.savestate:empty{display:none}
+.savestate .ico{flex:none;width:15px;height:15px}
+.savestate[data-state="cloud"]{border-color:color-mix(in srgb,var(--accent-ink) 35%,var(--line));color:var(--accent-ink)}
+.savestate[data-state="local"]{border-color:color-mix(in srgb,var(--warm) 45%,var(--line));color:color-mix(in srgb,var(--warm) 75%,var(--ink));cursor:help}
+.savestate:is([data-state="saving"],[data-state="loading"]) .ico-hands{animation:ico-spin 1.2s linear infinite}
+@media (max-width:720px){.savestate{margin-left:0}}
+@media (max-width:560px){
+  .sim__head > div{flex-basis:calc(100% - 60px)}
+  .savestate{margin-left:54px}
+}
 
 /* ---------- Linha do tempo ---------- */
 /* Uma barra por decisão, do ano em que ela acontece até o fim do período,
@@ -899,6 +915,9 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding:22px 0 40px;font
 @media (max-width:440px){
   .tabs__link [data-icon]{display:none}
   .tabs__link{font-size:13px}
+}
+@media (max-width:345px){
+  .topbar .tabs__link{padding:0 3px;font-size:11.5px;letter-spacing:-.02em}
 }
 @media (max-width:380px){
   .tabs__link{flex:1 1 auto;padding:0 6px;font-size:12.5px}
