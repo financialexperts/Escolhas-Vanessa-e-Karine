@@ -140,6 +140,8 @@ A página abre numa tela de **Entrar / Criar conta**, a mesma do Fluxo de Caixa 
 
 A tela de entrar tem dois lados. Num fica a **capa**, que é só deste sistema: o nome, um título, uma frase, dois celulares com telas de verdade e uma figura. No outro, o **cartão de entrar**, igual em todos os sistemas. O visual é o `frontend/css/login.css`, uma **cópia idêntica em todos**: o que mudar num, copie pros outros. Os textos ficam nos `data-*` do `<section id="view-auth">` de cada página, e as imagens, em `frontend/img/login/`: `vk-…` (o exercício), `ligue-…` e `cruz-…` (os jogos) (`-1` é o celular da frente, `-2` o de trás, cada um no claro e no escuro, e `-figura`). Os celulares são fotos das telas: se uma delas mudar muito, troque o arquivo por uma foto nova, com o mesmo nome e o mesmo tamanho.
 
+No topo da página fica o botão **Acessar outros sistemas**, que leva para a página com todos os sistemas da Financial Experts (https://financialexperts.github.io/). Na tela estreita ele encurta para "Outros sistemas" e, depois de entrar, fica só o ícone. O visual dele é o `frontend/css/outros-sistemas.css`, também uma cópia idêntica em todos.
+
 Pra os links do e-mail (trocar a senha, confirmar a conta) voltarem pra este sistema, e não pro Fluxo de Caixa, o endereço dele tem que estar em **Authentication → URL Configuration → Redirect URLs**, no painel do Supabase. No GitHub Pages, é algo como `https://financialexperts.github.io/Escolhas-Vanessa-e-Karine/**`.
 
 O **Continuar com o Google** volta pelo mesmo endereço, então também depende dessa lista. E o Google precisa estar ligado em **Authentication → Sign In / Providers → Google**, com o Client ID e o Client Secret de um cliente OAuth do Google Cloud (que tem que ter `https://xorqsuqjmvkyzgagdxfz.supabase.co/auth/v1/callback` em *URIs de redirecionamento autorizados*). Enquanto ele estiver desligado, o botão só avisa que o login com o Google ainda não está disponível.
@@ -160,6 +162,7 @@ frontend/
   img/                          logos, favicon e as duas (vanessa.png e karine.png, já
                                 sem fundo; Vanessa.jpg e Karine.avif são as originais)
   css/login.css                 a tela de entrar (a mesma em todos os sistemas)
+  css/outros-sistemas.css       o botão Acessar outros sistemas (o mesmo em todos)
   img/login/                    as imagens da capa da tela de entrar
   img/link-*.jpg                a imagem da prévia do link (WhatsApp)
   js/config.js                  o projeto Supabase do login (o mesmo do Fluxo de Caixa)
